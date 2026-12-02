@@ -281,6 +281,15 @@ Issue codes: `DUPLICATE_ID`, `UNKNOWN_PARTICIPANT`, `UNKNOWN_MEDIA`, `UNKNOWN_SE
 `SELF_DEPENDENCE`, `WRONG_ANTECEDENT_FUNCTION` (errors); `MISSING_FUNCTIONAL_DEPENDENCE`, `MISSING_FEEDBACK_DEPENDENCE`, `PROPOSED_ACT`,
 `EDITION_MISMATCH` (warnings, plus `SENDER_NOT_IN_SEGMENT`).
 
+## 5b. Incremental builder (`builder.py`)
+
+`AnnotationBuilder` is a mutable session for annotating as a conversation unfolds: `add_participant`, `add_media`, `segment` / `text_segment` /
+`add_segment`, `act`, `link`, `rhetorical`, `remove_act`, `remove_segment`, `undo`, `check`, `build`, `save`, and `from_annotation` to resume.
+Ids are generated (`fs1`, `da1`, ...). Defaults: sender = the single producer of the segment(s); addressees = all other participants;
+dimension = the function's own dimension, or `task` for general-purpose functions. Operations are checked eagerly (unknown ids,
+taxonomy, antecedent function) and raise `AnnotationError` without changing state; softer problems (missing dependences) show up in `check()`.
+The constructor's setup (initial participants/media) is not undoable.
+
 ## 6. I/O
 
 Implemented in `diamlkit.io`: `json_io` and `diaml_xml` each offer `dumps`/`loads`/`dump`/`load`, and `load_annotation`/`save_annotation`

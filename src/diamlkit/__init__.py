@@ -18,6 +18,7 @@ from .model import (
     TimeSpan,
 )
 from .taxonomy import CommunicativeFunction, Dimension, Taxonomy, TaxonomyError
+from .builder import AnnotationBuilder, AnnotationError, format_annotation
 from .io import FormatError, load_annotation, save_annotation
 from .validate import Issue, has_errors, validate
 
@@ -28,5 +29,5 @@ __all__ = [
     "DialogueAct", "Dimension", "FeedbackDependence", "FunctionalDependence",
     "FunctionalSegment", "Media", "Modality", "Participant", "Provenance",
     "Qualifiers", "RhetoricalLink", "Taxonomy", "TaxonomyError", "TimeSpan",
-    "Issue", "has_errors", "validate", "FormatError", "load_annotation", "save_annotation",
+    "AnnotationBuilder", "AnnotationError", "format_annotation", "Issue", "has_errors", "validate", "FormatError", "load_annotation", "save_annotation",
 ]

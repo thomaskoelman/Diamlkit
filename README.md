@@ -3,7 +3,33 @@
 A Python toolkit for assisting the annotation of (multimodal) conversations
 with dialogue acts according to ISO 24617-2 (DiAML, Dialogue Act Markup Language).
 
-Status: early scaffolding.
+Status: early; the data model, taxonomy (ISO 24617-2:2012, unverified), validation,
+JSON/XML I/O and an incremental annotation builder exist.
+
+## Quick start
+
+```python
+from diamlkit import AnnotationBuilder
+
+b = AnnotationBuilder("c1", ["A", "B"], language="en")
+b.add_media("m1", "talk.mp4", "video")
+
+s1 = b.segment("A", 0, 900)                       # who, start_ms, end_ms
+q = b.act(s1, "propositionalQuestion")            # sender, addressees, dimension are inferred
+s2 = b.segment("B", 1000, 1400)
+b.act(s2, "confirm", responds_to=q, certainty="uncertain")
+b.act(s2, "stalling")                             # a second act on the same segment
+
+print(b)          # readable listing
+b.check()         # validation issues (errors and warnings)
+b.undo()          # revert the last step
+b.save("c1.json") # or .xml / .diaml
+```
+
+Mistakes are rejected immediately (`AnnotationError`) and leave the session unchanged,
+for example an unknown function (with a "did you mean" hint), a function in the wrong
+dimension, or an answer to something that is not a question. Resume later with
+`AnnotationBuilder.from_annotation(load_annotation("c1.json"))`.
 
 ## Planned scope
 
