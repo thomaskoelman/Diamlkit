@@ -1,0 +1,429 @@
+{
+ "edition": "iso24617-2:2012",
+ "_note": "Compiled from memory of ISO 24617-2 / DIT++; not yet verified against the standard (see docs/design.md).",
+ "dimensions": [
+  {
+   "id": "task",
+   "label": "Task"
+  },
+  {
+   "id": "autoFeedback",
+   "label": "Auto feedback"
+  },
+  {
+   "id": "alloFeedback",
+   "label": "Allo feedback"
+  },
+  {
+   "id": "turnManagement",
+   "label": "Turn management"
+  },
+  {
+   "id": "timeManagement",
+   "label": "Time management"
+  },
+  {
+   "id": "discourseStructuring",
+   "label": "Discourse structuring"
+  },
+  {
+   "id": "socialObligationsManagement",
+   "label": "Social obligations management"
+  },
+  {
+   "id": "ownCommunicationManagement",
+   "label": "Own communication management"
+  },
+  {
+   "id": "partnerCommunicationManagement",
+   "label": "Partner communication management"
+  },
+  {
+   "id": "contactManagement",
+   "label": "Contact management"
+  }
+ ],
+ "functions": [
+  {
+   "id": "question",
+   "label": "Question",
+   "parent": null,
+   "dimension": null
+  },
+  {
+   "id": "propositionalQuestion",
+   "label": "Propositional question",
+   "parent": "question",
+   "dimension": null
+  },
+  {
+   "id": "setQuestion",
+   "label": "Set question",
+   "parent": "question",
+   "dimension": null
+  },
+  {
+   "id": "choiceQuestion",
+   "label": "Choice question",
+   "parent": "question",
+   "dimension": null
+  },
+  {
+   "id": "checkQuestion",
+   "label": "Check question",
+   "parent": "question",
+   "dimension": null
+  },
+  {
+   "id": "inform",
+   "label": "Inform",
+   "parent": null,
+   "dimension": null
+  },
+  {
+   "id": "agreement",
+   "label": "Agreement",
+   "parent": "inform",
+   "dimension": null
+  },
+  {
+   "id": "disagreement",
+   "label": "Disagreement",
+   "parent": "inform",
+   "dimension": null
+  },
+  {
+   "id": "correction",
+   "label": "Correction",
+   "parent": "inform",
+   "dimension": null
+  },
+  {
+   "id": "answer",
+   "label": "Answer",
+   "parent": "inform",
+   "dimension": null,
+   "responsive_to": "question"
+  },
+  {
+   "id": "confirm",
+   "label": "Confirm",
+   "parent": "answer",
+   "dimension": null,
+   "responsive_to": "question"
+  },
+  {
+   "id": "disconfirm",
+   "label": "Disconfirm",
+   "parent": "answer",
+   "dimension": null,
+   "responsive_to": "question"
+  },
+  {
+   "id": "commissive",
+   "label": "Commissive",
+   "parent": null,
+   "dimension": null
+  },
+  {
+   "id": "offer",
+   "label": "Offer",
+   "parent": "commissive",
+   "dimension": null
+  },
+  {
+   "id": "promise",
+   "label": "Promise",
+   "parent": "commissive",
+   "dimension": null
+  },
+  {
+   "id": "addressRequest",
+   "label": "Address request",
+   "parent": "commissive",
+   "dimension": null,
+   "responsive_to": "request"
+  },
+  {
+   "id": "acceptRequest",
+   "label": "Accept request",
+   "parent": "addressRequest",
+   "dimension": null,
+   "responsive_to": "request"
+  },
+  {
+   "id": "declineRequest",
+   "label": "Decline request",
+   "parent": "addressRequest",
+   "dimension": null,
+   "responsive_to": "request"
+  },
+  {
+   "id": "addressSuggestion",
+   "label": "Address suggestion",
+   "parent": "commissive",
+   "dimension": null,
+   "responsive_to": "suggest"
+  },
+  {
+   "id": "acceptSuggestion",
+   "label": "Accept suggestion",
+   "parent": "addressSuggestion",
+   "dimension": null,
+   "responsive_to": "suggest"
+  },
+  {
+   "id": "declineSuggestion",
+   "label": "Decline suggestion",
+   "parent": "addressSuggestion",
+   "dimension": null,
+   "responsive_to": "suggest"
+  },
+  {
+   "id": "directive",
+   "label": "Directive",
+   "parent": null,
+   "dimension": null
+  },
+  {
+   "id": "request",
+   "label": "Request",
+   "parent": "directive",
+   "dimension": null
+  },
+  {
+   "id": "instruct",
+   "label": "Instruct",
+   "parent": "directive",
+   "dimension": null
+  },
+  {
+   "id": "suggest",
+   "label": "Suggest",
+   "parent": "directive",
+   "dimension": null
+  },
+  {
+   "id": "addressOffer",
+   "label": "Address offer",
+   "parent": "directive",
+   "dimension": null,
+   "responsive_to": "offer"
+  },
+  {
+   "id": "acceptOffer",
+   "label": "Accept offer",
+   "parent": "addressOffer",
+   "dimension": null,
+   "responsive_to": "offer"
+  },
+  {
+   "id": "declineOffer",
+   "label": "Decline offer",
+   "parent": "addressOffer",
+   "dimension": null,
+   "responsive_to": "offer"
+  },
+  {
+   "id": "autoPositive",
+   "label": "Auto positive",
+   "parent": null,
+   "dimension": "autoFeedback",
+   "needs_feedback_target": true
+  },
+  {
+   "id": "autoNegative",
+   "label": "Auto negative",
+   "parent": null,
+   "dimension": "autoFeedback",
+   "needs_feedback_target": true
+  },
+  {
+   "id": "alloPositive",
+   "label": "Allo positive",
+   "parent": null,
+   "dimension": "alloFeedback",
+   "needs_feedback_target": true
+  },
+  {
+   "id": "alloNegative",
+   "label": "Allo negative",
+   "parent": null,
+   "dimension": "alloFeedback",
+   "needs_feedback_target": true
+  },
+  {
+   "id": "feedbackElicitation",
+   "label": "Feedback elicitation",
+   "parent": null,
+   "dimension": "alloFeedback"
+  },
+  {
+   "id": "turnAccept",
+   "label": "Turn accept",
+   "parent": null,
+   "dimension": "turnManagement"
+  },
+  {
+   "id": "turnAssign",
+   "label": "Turn assign",
+   "parent": null,
+   "dimension": "turnManagement"
+  },
+  {
+   "id": "turnGrab",
+   "label": "Turn grab",
+   "parent": null,
+   "dimension": "turnManagement"
+  },
+  {
+   "id": "turnKeep",
+   "label": "Turn keep",
+   "parent": null,
+   "dimension": "turnManagement"
+  },
+  {
+   "id": "turnRelease",
+   "label": "Turn release",
+   "parent": null,
+   "dimension": "turnManagement"
+  },
+  {
+   "id": "turnTake",
+   "label": "Turn take",
+   "parent": null,
+   "dimension": "turnManagement"
+  },
+  {
+   "id": "stalling",
+   "label": "Stalling",
+   "parent": null,
+   "dimension": "timeManagement"
+  },
+  {
+   "id": "pausing",
+   "label": "Pausing",
+   "parent": null,
+   "dimension": "timeManagement"
+  },
+  {
+   "id": "interactionStructuring",
+   "label": "Interaction structuring",
+   "parent": null,
+   "dimension": "discourseStructuring"
+  },
+  {
+   "id": "opening",
+   "label": "Opening",
+   "parent": null,
+   "dimension": "discourseStructuring"
+  },
+  {
+   "id": "initialGreeting",
+   "label": "Initial greeting",
+   "parent": null,
+   "dimension": "socialObligationsManagement"
+  },
+  {
+   "id": "returnGreeting",
+   "label": "Return greeting",
+   "parent": null,
+   "dimension": "socialObligationsManagement",
+   "responsive_to": "initialGreeting"
+  },
+  {
+   "id": "initialSelfIntroduction",
+   "label": "Initial self introduction",
+   "parent": null,
+   "dimension": "socialObligationsManagement"
+  },
+  {
+   "id": "returnSelfIntroduction",
+   "label": "Return self introduction",
+   "parent": null,
+   "dimension": "socialObligationsManagement",
+   "responsive_to": "initialSelfIntroduction"
+  },
+  {
+   "id": "apology",
+   "label": "Apology",
+   "parent": null,
+   "dimension": "socialObligationsManagement"
+  },
+  {
+   "id": "acceptApology",
+   "label": "Accept apology",
+   "parent": null,
+   "dimension": "socialObligationsManagement",
+   "responsive_to": "apology"
+  },
+  {
+   "id": "thanking",
+   "label": "Thanking",
+   "parent": null,
+   "dimension": "socialObligationsManagement"
+  },
+  {
+   "id": "acceptThanking",
+   "label": "Accept thanking",
+   "parent": null,
+   "dimension": "socialObligationsManagement",
+   "responsive_to": "thanking"
+  },
+  {
+   "id": "initialGoodbye",
+   "label": "Initial goodbye",
+   "parent": null,
+   "dimension": "socialObligationsManagement"
+  },
+  {
+   "id": "returnGoodbye",
+   "label": "Return goodbye",
+   "parent": null,
+   "dimension": "socialObligationsManagement",
+   "responsive_to": "initialGoodbye"
+  },
+  {
+   "id": "selfCorrection",
+   "label": "Self correction",
+   "parent": null,
+   "dimension": "ownCommunicationManagement"
+  },
+  {
+   "id": "selfError",
+   "label": "Self error",
+   "parent": null,
+   "dimension": "ownCommunicationManagement"
+  },
+  {
+   "id": "retraction",
+   "label": "Retraction",
+   "parent": null,
+   "dimension": "ownCommunicationManagement"
+  },
+  {
+   "id": "completion",
+   "label": "Completion",
+   "parent": null,
+   "dimension": "partnerCommunicationManagement"
+  },
+  {
+   "id": "correctMisspeaking",
+   "label": "Correct misspeaking",
+   "parent": null,
+   "dimension": "partnerCommunicationManagement"
+  },
+  {
+   "id": "contactCheck",
+   "label": "Contact check",
+   "parent": null,
+   "dimension": "contactManagement"
+  },
+  {
+   "id": "contactIndication",
+   "label": "Contact indication",
+   "parent": null,
+   "dimension": "contactManagement"
+  }
+ ]
+}
