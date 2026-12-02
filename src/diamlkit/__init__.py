@@ -23,6 +23,11 @@ from .annotators import (
     AsyncAnnotatorBase, Rejection, aannotate, annotate,
 )
 from .builder import AnnotationBuilder, AnnotationError, format_annotation
+from .segmenters import (
+    AsyncSegmenter, AsyncSegmenterBase, ComponentProposal, ProcessResult, RawEvent, RawTurn,
+    SegmentationContext, SegmentProposal, SegmentRejection, SegmentResult, Segmenter,
+    SegmenterBase, SentenceSegmenter, aprocess, asegment, process, segment,
+)
 from .tabular import to_component_records, to_csv, to_records
 from .io import FormatError, load_annotation, save_annotation
 from .validate import Issue, has_errors, validate
@@ -37,5 +42,8 @@ __all__ = [
     "FunctionalSegment", "Media", "Modality", "Participant", "Provenance",
     "Qualifiers", "RhetoricalLink", "Taxonomy", "TaxonomyError", "TimeSpan",
     "ActProposal", "AnnotateResult", "AnnotationContext", "Annotator", "AnnotatorBase", "AsyncAnnotator", "AsyncAnnotatorBase",
-    "Rejection", "aannotate", "annotate", "to_records", "to_component_records", "to_csv", "AnnotationBuilder", "AnnotationError", "format_annotation", "Issue", "has_errors", "validate", "FormatError", "load_annotation", "save_annotation",
+    "Rejection", "aannotate", "annotate", "AsyncSegmenter", "AsyncSegmenterBase", "ComponentProposal", "ProcessResult", "RawEvent",
+    "RawTurn", "SegmentationContext", "SegmentProposal", "SegmentRejection", "SegmentResult",
+    "Segmenter", "SegmenterBase", "SentenceSegmenter", "aprocess", "asegment", "process",
+    "segment", "to_records", "to_component_records", "to_csv", "AnnotationBuilder", "AnnotationError", "format_annotation", "Issue", "has_errors", "validate", "FormatError", "load_annotation", "save_annotation",
 ]

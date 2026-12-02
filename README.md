@@ -65,6 +65,21 @@ b.set_status("da1", "accepted")         # review step: accepted / rejected
 
 Proposals default to status `proposed`; `b.check(for_export=True)` warns about acts nobody has accepted yet.
 
+## Plugging in segmentation
+
+Where functional segments begin and end is injected the same way: a `Segmenter` turns raw input (a typed turn,
+an ASR result, gesture events ...) into `SegmentProposal`s; invalid ones are reported, not raised.
+
+```python
+from diamlkit import RawTurn, SentenceSegmenter, process
+
+# raw turn -> one segment per sentence -> acts from your annotator, only for the new segments
+process(b, SentenceSegmenter(), my_annotator, RawTurn("B", "Well. Yes, that's open!", start_ms=4200, end_ms=5300))
+```
+
+`SentenceSegmenter` is a small reference implementation; write your own with `SegmenterBase` (or a function, or an
+`async def propose`) for pause-based, LLM-based or multimodal segmentation (`SegmentProposal` takes several components).
+
 ## ELAN
 
 ```python

@@ -311,6 +311,16 @@ immutable `AnnotationContext` (annotation snapshot, target segment, taxonomy, op
 Proposals default to status `proposed`; review is `builder.set_status(act, "accepted" | "rejected")`. Annotator exceptions propagate. Segmentation
 (who creates the segments) stays with the caller; a `Segmenter` plug-in could follow the same pattern.
 
+## 5e. Pluggable segmentation (`segmenters.py`)
+
+Mirror of 5d for the question "where are the functional segments?". A segmenter (object with `propose(context)`, sync or async, `SegmenterBase`
+subclass, or function) gets a `SegmentationContext` (annotation snapshot, the caller's untouched `raw` input, participants, media) and returns
+`SegmentProposal`s made of `ComponentProposal`s (time span or character span, modality, participant), so multimodal and discontinuous segments are
+expressible. `segment` / `asegment` add valid proposals through the builder and report `SegmentRejection`s; `process` / `aprocess` chain segmentation
+and annotation and annotate exactly the new segments. `RawTurn` / `RawEvent` are optional conveniences; `SentenceSegmenter` is a deliberately simple
+reference implementation (time spans are divided in proportion to character positions, which a segmenter with word timings should replace).
+Segments carry no provenance in the model, so segmenter output is not marked as proposed.
+
 ## 6. I/O
 
 Implemented in `diamlkit.io`: `json_io` and `diaml_xml` each offer `dumps`/`loads`/`dump`/`load`, and `load_annotation`/`save_annotation`
