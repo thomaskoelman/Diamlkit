@@ -28,8 +28,9 @@ src/diamlkit/
         iso24617-2-2012.yaml   # (or .json) taxonomy data
     validate.py     # semantic validation, returns a list of Issue objects
     io/
-        diaml_xml.py   # DiAML read/write
-        json.py        # JSON read/write
+        diaml_xml.py   # DiAML-style XML read/write
+        json_io.py     # JSON read/write (not named json.py, to avoid shadowing the stdlib)
+        errors.py      # FormatError
 tests/
 docs/design.md
 ```
@@ -280,17 +281,28 @@ Issue codes: `DUPLICATE_ID`, `UNKNOWN_PARTICIPANT`, `UNKNOWN_MEDIA`, `UNKNOWN_SE
 `SELF_DEPENDENCE`, `WRONG_ANTECEDENT_FUNCTION` (errors); `MISSING_FUNCTIONAL_DEPENDENCE`, `MISSING_FEEDBACK_DEPENDENCE`, `PROPOSED_ACT`,
 `EDITION_MISMATCH` (warnings, plus `SENDER_NOT_IN_SEGMENT`).
 
-## 6. I/O (later milestone)
+## 6. I/O
 
-- DiAML XML read/write (stand-off: acts reference markables by id; markables carry the anchors). Round-trip tests are the main
-  correctness criterion.
-- JSON read/write mirroring the dataclasses.
-- ELAN, TextGrid, WebVTT/SRT converters come after the core is stable.
+Implemented in `diamlkit.io`: `json_io` and `diaml_xml` each offer `dumps`/`loads`/`dump`/`load`, and `load_annotation`/`save_annotation`
+choose the format from the file suffix (`.json`, `.xml`, `.diaml`). Malformed input raises `FormatError`. Round trips
+(JSON <-> model <-> XML) are covered by tests.
+
+**XML layout.** Root `<diaml xmlns="http://www.iso.org/diaml/">` with `dialogueAct` (attributes `xml:id`, `target`, `sender`, `addressee`,
+`otherParticipant`, `dimension`, `communicativeFunction`, `certainty`, `conditionality`, `sentiment`; references are `#id`, space-separated for lists),
+`functionalDependence` (`dact`, `functionalAntecedent`), `feedbackDependence` (`dact`, `feedbackTarget`) and `rhetoricalLink`
+(`dact` = relatum, `rhetoAntecedent`, `rhetoRel`). Everything the standard does not define lives in the extension namespace
+`urn:diamlkit:1` (prefix `dk`): `dk:conversation` (participants, media), `dk:markable`/`dk:component` (multimodal anchors) and provenance attributes.
+
+**UNVERIFIED:** the DiAML element/attribute names are from memory of the standard and must be checked against a reference (see section 7).
+Known limitations: ids must be valid XML names (no spaces or colons, not starting with a digit) for XML output; a pure-standard DiAML
+file without `dk:conversation` and `dk:markable` is not loadable; parsing uses `xml.etree` and is not hardened against hostile XML.
+
+ELAN, TextGrid and WebVTT/SRT converters come later.
 
 ## 7. Open questions
 
 1. **Participant per component vs per segment.** Currently per component (supports collaborative completions).
-2. **Exact XML attribute layout** for DiAML serialization; needs the standard's concrete syntax before section 6 is implemented.
+2. **Exact DiAML XML layout**: implemented from memory (section 6); check against the standard or reference DiAML files and fix names/attributes. Also decide how to import pure-standard DiAML documents that lack the `dk:` primary-data parts.
 3. **Taxonomy data file format.** JSON proposed (section 4.5).
 4. **2020 overlay.** Mechanism for editions that differ in a few functions; likely `Taxonomy.load("iso24617-2:2020")` building on 2012 data.
 5. **Segmentation conventions** for non-verbal components (when does a gesture start/end a functional segment?). Probably a
@@ -300,6 +312,6 @@ Issue codes: `DUPLICATE_ID`, `UNKNOWN_PARTICIPANT`, `UNKNOWN_MEDIA`, `UNKNOWN_SE
 
 1. `model.py` + `taxonomy.py` + JSON taxonomy data for 2012, with tests.
 2. `validate.py`.
-3. JSON I/O, then DiAML XML I/O with round-trip tests.
+3. (done) JSON I/O and DiAML-style XML I/O with round-trip tests.
 4. ELAN import/export, then a CLI (`validate`, `convert`).
 5. Annotation assistance (pre-segmentation, suggestions, agreement metrics).
