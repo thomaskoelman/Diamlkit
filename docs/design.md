@@ -327,7 +327,14 @@ choose the format from the file suffix (`.json`, `.xml`, `.diaml`). Malformed in
 Known limitations: ids must be valid XML names (no spaces or colons, not starting with a digit) for XML output; a pure-standard DiAML
 file without `dk:conversation` and `dk:markable` is not loadable; parsing uses `xml.etree` and is not hardened against hostile XML.
 
-ELAN, TextGrid and WebVTT/SRT converters come later.
+**ELAN (`io/elan.py`, `.eaf`).** Implemented with a documented profile (full description in the module docstring): component tiers per
+(participant, modality) with the segment transcript on each segment's first component, `<tier>@segment` symbolic-association tiers that carry segment
+ids, and `<tier>.<dimension>` act tiers (symbolic association, `.2`, `.3` when several acts of one dimension share a parent annotation) whose values are
+`function; id=..; re=..; ...`. What ELAN cannot express (participants, ordering, rhetorical links, media ids) lives in header `PROPERTY` entries.
+Round trips are exact; annotations added in ELAN (new utterances, bare act labels) are imported with fresh ids; plain ELAN files import as
+segments only (`tier_participants` / `tier_modalities` options). Limitations: time-aligned components only (character spans raise `FormatError`);
+`""` and `None` text are not distinguished; dependences return in act order. **Not yet verified against ELAN itself or the EAF XSD** (the schema could
+not be fetched here): open an exported file in ELAN before relying on it. TextGrid and WebVTT/SRT converters come later.
 
 ## 7. Open questions
 
@@ -344,5 +351,5 @@ ELAN, TextGrid and WebVTT/SRT converters come later.
 1. `model.py` + `taxonomy.py` + JSON taxonomy data for 2012, with tests.
 2. `validate.py`.
 3. (done) JSON I/O and DiAML-style XML I/O with round-trip tests.
-4. ELAN import/export, then a CLI (`validate`, `convert`).
+4. (ELAN import/export done, see section 6) a CLI (`validate`, `convert`).
 5. Annotation assistance (pre-segmentation, suggestions, agreement metrics).

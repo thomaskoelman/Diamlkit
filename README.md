@@ -65,6 +65,22 @@ b.set_status("da1", "accepted")         # review step: accepted / rejected
 
 Proposals default to status `proposed`; `b.check(for_export=True)` warns about acts nobody has accepted yet.
 
+## ELAN
+
+```python
+from diamlkit import load_annotation, save_annotation, AnnotationBuilder
+
+ann = load_annotation("session.eaf")          # plain ELAN transcripts work: one segment per annotation
+b = AnnotationBuilder.from_annotation(ann)    # ... then annotate with an injected annotator
+b.annotate(my_annotator)
+save_annotation(b.build(), "session_acts.eaf")  # open in ELAN, review or correct, load again
+```
+
+Tiers per participant/modality carry the segments, and dependent tiers carry the acts (`confirm; id=da4; re=da3`);
+a bare `confirm` typed in ELAN is a valid act. Details and limits (time-aligned components only) are in
+`diamlkit/io/elan.py` and `docs/design.md`. The export follows ELAN's EAF 3.0 structure but has not been
+validated against ELAN itself yet.
+
 ## Querying and exporting
 
 ```python
