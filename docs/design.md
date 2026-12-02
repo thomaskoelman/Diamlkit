@@ -270,7 +270,15 @@ Checks, in rough priority order:
    - Functions with `needs_feedback_target` have a `FeedbackDependence`.
 4. **Participants.** Sender is not among the addressees; each component's `participant_id` exists.
 5. **Anchors.** `start < end`; spans reference existing media. Overlap between segments is allowed.
-6. **Provenance.** Warn on acts with status `proposed` when validating for export.
+6. **Provenance.** Warn on acts with status `proposed` when validating with `for_export=True`.
+7. **Extras added during implementation.** Globally unique ids (ids are shared across participants, media, segments and acts, as XML ids would be);
+   `SENDER_NOT_IN_SEGMENT` warning when the sender produced none of the act's segment components; `ANCHOR_KIND_MISMATCH` for time spans on
+   text media and character spans on non-text media; `EDITION_MISMATCH` warning; self-dependence errors.
+
+Issue codes: `DUPLICATE_ID`, `UNKNOWN_PARTICIPANT`, `UNKNOWN_MEDIA`, `UNKNOWN_SEGMENT`, `UNKNOWN_ACT`, `UNKNOWN_DIMENSION`, `UNKNOWN_FUNCTION`,
+`FUNCTION_NOT_ALLOWED`, `EMPTY_SEGMENT`, `NO_SEGMENT`, `BAD_SPAN`, `ANCHOR_KIND_MISMATCH`, `SENDER_IS_ADDRESSEE`, `SENDER_NOT_IN_SEGMENT`,
+`SELF_DEPENDENCE`, `WRONG_ANTECEDENT_FUNCTION` (errors); `MISSING_FUNCTIONAL_DEPENDENCE`, `MISSING_FEEDBACK_DEPENDENCE`, `PROPOSED_ACT`,
+`EDITION_MISMATCH` (warnings, plus `SENDER_NOT_IN_SEGMENT`).
 
 ## 6. I/O (later milestone)
 

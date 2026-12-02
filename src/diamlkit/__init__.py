@@ -18,6 +18,7 @@ from .model import (
     TimeSpan,
 )
 from .taxonomy import CommunicativeFunction, Dimension, Taxonomy, TaxonomyError
+from .validate import Issue, has_errors, validate
 
 __version__ = "0.0.1"
 
@@ -26,4 +27,5 @@ __all__ = [
     "DialogueAct", "Dimension", "FeedbackDependence", "FunctionalDependence",
     "FunctionalSegment", "Media", "Modality", "Participant", "Provenance",
     "Qualifiers", "RhetoricalLink", "Taxonomy", "TaxonomyError", "TimeSpan",
+    "Issue", "has_errors", "validate",
 ]
