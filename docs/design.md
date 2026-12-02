@@ -83,6 +83,7 @@ class Component:                       # one contiguous piece of behaviour
 class FunctionalSegment:               # ISO "functional segment" (markable)
     id: str
     components: tuple[Component, ...]  # discontinuous and multimodal allowed
+    text: str | None = None            # optional transcript of the verbal content
 
 @dataclass(frozen=True)
 class Conversation:
@@ -323,7 +324,7 @@ ELAN, TextGrid and WebVTT/SRT converters come later.
 2. **Exact DiAML XML layout**: implemented from memory (section 6); check against the standard or reference DiAML files and fix names/attributes. Also decide how to import pure-standard DiAML documents that lack the `dk:` primary-data parts.
 3. **Taxonomy data file format.** JSON proposed (section 4.5).
 4. **2020 overlay.** Mechanism for editions that differ in a few functions; likely `Taxonomy.load("iso24617-2:2020")` building on 2012 data.
-5. **Transcript text.** The model stores no text for segments (stand-off), so text must be supplied separately (e.g. `to_records(text=...)`). Decide whether `FunctionalSegment` should get an optional `text` field; it would help display, export and LLM assistance.
+5. ~~Transcript text~~ (resolved): `FunctionalSegment.text` is an optional transcript of the segment's verbal content. It is a convenience copy (stand-off principle still holds: the media remains the primary data), stored in JSON (`text`) and XML (`dk:text` child of `dk:markable`), settable via `builder.segment(..., text=)` / `builder.set_text`, used by `to_records`, `query.act_text` and `find_acts(text_contains=)`.
 6. **Segmentation conventions** for non-verbal components (when does a gesture start/end a functional segment?). Probably a
    documentation and annotator-guideline matter more than a code matter.
 

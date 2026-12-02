@@ -33,12 +33,15 @@ def _mod(m: Modality | str) -> str:
     return m.value if isinstance(m, Modality) else m
 
 
-def _text_for(text: TextSource | None, segment_ids: tuple[str, ...]) -> str | None:
-    if text is None:
-        return None
+def _text_for(text: TextSource | None, ann: Annotation, segment_ids: tuple[str, ...]) -> str | None:
+    """Text of an act: per segment the ``text`` source wins, else the segment's own text."""
     parts = []
     for sid in segment_ids:
-        value = text.get(sid) if isinstance(text, Mapping) else text(sid)
+        value = None
+        if text is not None:
+            value = text.get(sid) if isinstance(text, Mapping) else text(sid)
+        if not value:
+            value = ann.segment(sid).text
         if value:
             parts.append(value)
     return " ".join(parts) if parts else None
@@ -52,8 +55,9 @@ def to_records(
     List-valued fields (``segment_ids``, ``addressees``, ``responds_to`` ...) are
     Python lists, or ``;``-joined strings with ``flat=True`` (handy for CSV).
     ``start_ms``/``end_ms`` span the act's time-aligned segments (``None`` if none).
-    ``text`` supplies transcript text, since annotations are stand-off: either a
-    mapping ``segment_id -> text`` or a callable ``segment_id -> text | None``.
+    ``text`` is the act's transcript: the segments' own ``text`` fields, joined with
+    spaces. A ``text`` argument (mapping ``segment_id -> text`` or callable
+    ``segment_id -> text | None``) overrides or fills in segment texts.
     """
     fdeps: dict[str, list[str]] = {}
     for d in ann.functional_dependences:
@@ -89,7 +93,7 @@ def to_records(
             "annotator": p.annotator if p else None,
             "confidence": p.confidence if p else None,
             "status": p.status if p else "accepted",
-            "text": _text_for(text, a.segment_ids),
+            "text": _text_for(text, ann, a.segment_ids),
         }
         if flat:
             row = {k: (";".join(v) if isinstance(v, list) else v) for k, v in row.items()}

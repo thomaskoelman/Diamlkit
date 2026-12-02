@@ -20,6 +20,7 @@ Example::
       </dk:conversation>
       <dk:markable xml:id="fs1">
         <dk:component participant="#p1" modality="speech" media="#m1" startMs="0" endMs="900"/>
+        <dk:text>Is it open?</dk:text>
       </dk:markable>
       <dialogueAct xml:id="da1" target="#fs1" sender="#p1" addressee="#p2"
                    dimension="task" communicativeFunction="propositionalQuestion"/>
@@ -120,6 +121,8 @@ def to_element(ann: Annotation) -> ET.Element:
             else:
                 ce_.set("charStart", str(c.anchor.start))
                 ce_.set("charEnd", str(c.anchor.end))
+        if seg.text is not None:
+            ET.SubElement(se, _k("text")).text = seg.text
 
     for a in ann.dialogue_acts:
         ae = ET.SubElement(root, _d("dialogueAct"), {
@@ -243,7 +246,8 @@ def from_element(root: ET.Element) -> Annotation:
             comps.append(Component(
                 anchor, _modality(_attr(c, "modality", where)),
                 _unref(_attr(c, "participant", where), where)))
-        segments.append(FunctionalSegment(sid, tuple(comps)))
+        te = se.find(_k("text"))
+        segments.append(FunctionalSegment(sid, tuple(comps), None if te is None else (te.text or "")))
 
     acts = []
     for ae in root.findall(_d("dialogueAct")):

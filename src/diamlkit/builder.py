@@ -19,6 +19,7 @@ for you, and steps can be undone. ``build()`` returns an immutable
 from __future__ import annotations
 
 import difflib
+import json
 from collections.abc import Iterable, Sequence
 from pathlib import Path
 
@@ -176,26 +177,40 @@ class AnnotationBuilder:
         return Component(CharSpan(self._media_id(media), start, end), Modality.TEXT,
                          self._check_participant(participant))
 
-    def add_segment(self, components: Sequence[Component], *, id: str | None = None) -> str:
-        """Add a (possibly discontinuous, multimodal) segment made of ``components``."""
+    def add_segment(self, components: Sequence[Component], *, id: str | None = None,
+                    text: str | None = None) -> str:
+        """Add a (possibly discontinuous, multimodal) segment made of ``components``.
+
+        ``text`` is an optional transcript of the segment's verbal content.
+        """
         if not components:
             raise AnnotationError("a segment needs at least one component")
         sid = self._new_id("fs", id)
         self._snapshot()
-        self._segments.append(FunctionalSegment(sid, tuple(components)))
+        self._segments.append(FunctionalSegment(sid, tuple(components), text))
         return sid
 
     def segment(self, participant: str, start_ms: int, end_ms: int, *,
                 modality: Modality | str = Modality.SPEECH, media: str | None = None,
-                id: str | None = None) -> str:
+                id: str | None = None, text: str | None = None) -> str:
         """Add a single-component time-aligned segment (the common case)."""
         comp = self.time_component(participant, start_ms, end_ms, modality=modality, media=media)
-        return self.add_segment([comp], id=id)
+        return self.add_segment([comp], id=id, text=text)
 
     def text_segment(self, participant: str, start: int, end: int, *,
-                     media: str | None = None, id: str | None = None) -> str:
+                     media: str | None = None, id: str | None = None,
+                     text: str | None = None) -> str:
         """Add a segment over a character range of a text source."""
-        return self.add_segment([self.char_component(participant, start, end, media=media)], id=id)
+        return self.add_segment([self.char_component(participant, start, end, media=media)],
+                                id=id, text=text)
+
+    def set_text(self, segment: str, text: str | None) -> None:
+        """Set (or clear, with ``None``) the transcript text of an existing segment."""
+        if segment not in {s.id for s in self._segments}:
+            raise AnnotationError(f"unknown segment {segment!r}")
+        self._snapshot()
+        self._segments = [FunctionalSegment(s.id, s.components, text) if s.id == segment else s
+                          for s in self._segments]
 
     # ---------------------------------------------------------------- acts
 
@@ -433,7 +448,10 @@ def format_annotation(ann: Annotation) -> str:
             else:
                 where = f"chars {c.anchor.start}-{c.anchor.end}"
             parts.append(f"{c.participant_id} {mod} {where}")
-        lines.append(f"{seg.id}  " + " + ".join(parts))
+        head = f"{seg.id}  " + " + ".join(parts)
+        if seg.text:
+            head += "  " + json.dumps(seg.text, ensure_ascii=False)
+        lines.append(head)
         for a in ann.dialogue_acts:
             if a.segment_ids and a.segment_ids[0] == seg.id:
                 line = (f"  {a.id}  {a.sender_id} -> {', '.join(a.addressee_ids)}  "

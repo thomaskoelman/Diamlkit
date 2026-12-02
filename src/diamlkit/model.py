@@ -75,10 +75,15 @@ class Component:
 
 @dataclass(frozen=True)
 class FunctionalSegment:
-    """ISO 24617-2 functional segment (markable); may be discontinuous/multimodal."""
+    """ISO 24617-2 functional segment (markable); may be discontinuous/multimodal.
+
+    ``text`` is the optional transcript of the segment's verbal/textual content
+    (annotations are stand-off, so it is a convenience copy, not the primary data).
+    """
 
     id: str
     components: tuple[Component, ...]
+    text: str | None = None
 
 
 @dataclass(frozen=True)

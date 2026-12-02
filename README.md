@@ -14,7 +14,7 @@ from diamlkit import AnnotationBuilder
 b = AnnotationBuilder("c1", ["A", "B"], language="en")
 b.add_media("m1", "talk.mp4", "video")
 
-s1 = b.segment("A", 0, 900)                       # who, start_ms, end_ms
+s1 = b.segment("A", 0, 900, text="Is it open?")  # who, start_ms, end_ms, optional transcript
 q = b.act(s1, "propositionalQuestion")            # sender, addressees, dimension are inferred
 s2 = b.segment("B", 1000, 1400)
 b.act(s2, "confirm", responds_to=q, certainty="uncertain")

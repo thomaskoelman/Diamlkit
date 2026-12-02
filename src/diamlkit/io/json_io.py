@@ -54,10 +54,10 @@ def to_dict(ann: Annotation) -> dict[str, Any]:
             "media": [{"id": m.id, "uri": m.uri, "kind": m.kind} for m in conv.media],
         }),
         "segments": [
-            {"id": s.id, "components": [
+            _clean({"id": s.id, "text": s.text, "components": [
                 {"anchor": _anchor_to_dict(c.anchor), "modality": _modality_str(c.modality),
                  "participant_id": c.participant_id}
-                for c in s.components]}
+                for c in s.components]})
             for s in ann.segments
         ],
         "dialogue_acts": [_act_to_dict(a) for a in ann.dialogue_acts],
@@ -173,7 +173,10 @@ def from_dict(data: Mapping[str, Any]) -> Annotation:
                 modality=_modality(_req(c, "modality", f"segment {sid}")),
                 participant_id=_req(c, "participant_id", f"segment {sid}"))
             for c in _list(s, "components", f"segment {sid}", required=True))
-        segments.append(FunctionalSegment(sid, comps))
+        text = s.get("text")
+        if text is not None and not isinstance(text, str):
+            raise FormatError(f"segment {sid}: 'text' must be a string")
+        segments.append(FunctionalSegment(sid, comps, text))
     return Annotation(
         conversation=conv,
         segments=tuple(segments),

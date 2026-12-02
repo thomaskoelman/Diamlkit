@@ -59,6 +59,12 @@ def timeline(ann: Annotation) -> list[DialogueAct]:
     return [a for _, _, a in sorted(keyed, key=lambda t: (t[0], t[1]))]
 
 
+def act_text(ann: Annotation, act: DialogueAct) -> str | None:
+    """The act's transcript: its segments' texts joined with spaces (``None`` if none)."""
+    parts = [t for sid in act.segment_ids if (t := ann.segment(sid).text)]
+    return " ".join(parts) if parts else None
+
+
 def last_act(ann: Annotation) -> DialogueAct | None:
     """The chronologically last act, or ``None`` if there are none."""
     tl = timeline(ann)
@@ -81,6 +87,7 @@ def find_acts(
     segment: str | None = None,
     modality: Modality | str | None = None,
     status: str | None = None,
+    text_contains: str | None = None,
     taxonomy: Taxonomy | None = None,
 ) -> list[DialogueAct]:
     """Acts matching all given criteria, in insertion order.
@@ -88,7 +95,8 @@ def find_acts(
     ``function`` also matches subtypes (``"answer"`` matches ``confirm``) unless
     ``include_subtypes=False``. ``modality`` matches acts having a component of
     that modality in one of their segments. ``status`` matches provenance status
-    (acts without provenance count as ``"accepted"``).
+    (acts without provenance count as ``"accepted"``). ``text_contains`` is a
+    case-insensitive substring match on the act's transcript (see ``act_text``).
     """
     tax = _tax(ann, taxonomy) if function is not None and include_subtypes else None
     want_mod = _modality_str(modality) if modality is not None else None
@@ -114,6 +122,8 @@ def find_acts(
             actual = a.provenance.status if a.provenance else "accepted"
             if actual != status:
                 continue
+        if text_contains is not None and text_contains.lower() not in (act_text(ann, a) or "").lower():
+            continue
         out.append(a)
     return out
 
