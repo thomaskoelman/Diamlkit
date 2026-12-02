@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "diamlkit"
+version = "0.0.1"
+description = "Tools for annotating (multimodal) conversations with ISO 24617-2 dialogue acts (DiAML)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/diamlkit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
