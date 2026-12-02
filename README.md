@@ -39,6 +39,9 @@ dimension, or an answer to something that is not a question. Resume later with
 - Validation of annotations
 - Annotation assistance tooling
 
+A complete runnable flow (live annotation with an injected policy, a multimodal act, review, queries, export)
+is in [`examples/shop_flow.py`](examples/shop_flow.py).
+
 ## Plugging in the annotation logic
 
 diamlkit does not decide what the acts are. An *annotator* does, and you inject it: a function
