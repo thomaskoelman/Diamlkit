@@ -453,43 +453,52 @@ class AnnotationBuilder:
                 f"{len(self._acts)} acts)")
 
 
+def format_act(ann: Annotation, act: DialogueAct) -> str:
+    """One act as a single indented line (as used inside :func:`format_annotation`)."""
+    fdeps = [i for d in ann.functional_dependences if d.dact_id == act.id for i in d.antecedent_ids]
+    fbdeps = [i for d in ann.feedback_dependences if d.dact_id == act.id for i in d.segment_ids]
+    line = (f"  {act.id}  {act.sender_id} -> {', '.join(act.addressee_ids)}  "
+            f"{act.dimension}/{act.function}")
+    quals = [v for v in (act.qualifiers.certainty, act.qualifiers.conditionality,
+                         act.qualifiers.sentiment) if v]
+    if quals:
+        line += " [" + ", ".join(quals) + "]"
+    if len(act.segment_ids) > 1:
+        line += " (segments " + ", ".join(act.segment_ids) + ")"
+    if fdeps:
+        line += "  responds to " + ", ".join(fdeps)
+    if fbdeps:
+        line += "  feedback on " + ", ".join(fbdeps)
+    if act.provenance and act.provenance.status != "accepted":
+        line += f"  <{act.provenance.status}>"
+    return line
+
+
+def format_segment(seg) -> str:
+    """One segment as a single line: id, components, transcript."""
+    parts = []
+    for c in seg.components:
+        mod = c.modality.value if isinstance(c.modality, Modality) else c.modality
+        if isinstance(c.anchor, TimeSpan):
+            where = f"{c.anchor.start_ms}-{c.anchor.end_ms}ms"
+        else:
+            where = f"chars {c.anchor.start}-{c.anchor.end}"
+        parts.append(f"{c.participant_id} {mod} {where}")
+    head = f"{seg.id}  " + " + ".join(parts)
+    if seg.text:
+        head += "  " + json.dumps(seg.text, ensure_ascii=False)
+    return head
+
+
 def format_annotation(ann: Annotation) -> str:
     """A compact human-readable listing of an annotation."""
     conv = ann.conversation
     lines = [f"Conversation {conv.id}" + (f" ({conv.language})" if conv.language else "")
              + " - participants: " + (", ".join(p.id for p in conv.participants) or "none")]
-    fdeps = {d.dact_id: d.antecedent_ids for d in ann.functional_dependences}
-    fbdeps = {d.dact_id: d.segment_ids for d in ann.feedback_dependences}
     for seg in ann.segments:
-        parts = []
-        for c in seg.components:
-            mod = c.modality.value if isinstance(c.modality, Modality) else c.modality
-            if isinstance(c.anchor, TimeSpan):
-                where = f"{c.anchor.start_ms}-{c.anchor.end_ms}ms"
-            else:
-                where = f"chars {c.anchor.start}-{c.anchor.end}"
-            parts.append(f"{c.participant_id} {mod} {where}")
-        head = f"{seg.id}  " + " + ".join(parts)
-        if seg.text:
-            head += "  " + json.dumps(seg.text, ensure_ascii=False)
-        lines.append(head)
-        for a in ann.dialogue_acts:
-            if a.segment_ids and a.segment_ids[0] == seg.id:
-                line = (f"  {a.id}  {a.sender_id} -> {', '.join(a.addressee_ids)}  "
-                        f"{a.dimension}/{a.function}")
-                quals = [v for v in (a.qualifiers.certainty, a.qualifiers.conditionality,
-                                     a.qualifiers.sentiment) if v]
-                if quals:
-                    line += " [" + ", ".join(quals) + "]"
-                if len(a.segment_ids) > 1:
-                    line += " (segments " + ", ".join(a.segment_ids) + ")"
-                if a.id in fdeps:
-                    line += "  responds to " + ", ".join(fdeps[a.id])
-                if a.id in fbdeps:
-                    line += "  feedback on " + ", ".join(fbdeps[a.id])
-                if a.provenance and a.provenance.status != "accepted":
-                    line += f"  <{a.provenance.status}>"
-                lines.append(line)
+        lines.append(format_segment(seg))
+        lines.extend(format_act(ann, a) for a in ann.dialogue_acts
+                     if a.segment_ids and a.segment_ids[0] == seg.id)
     for r in ann.rhetorical_links:
         lines.append(f"{r.relatum_id} --{r.relation}--> {r.antecedent_id}")
     return "\n".join(lines)

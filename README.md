@@ -42,6 +42,42 @@ dimension, or an answer to something that is not a question. Resume later with
 A complete runnable flow (live annotation with an injected policy, a multimodal act, review, queries, export)
 is in [`examples/shop_flow.py`](examples/shop_flow.py).
 
+## Command line
+
+After `pip install -e .` there is a `diamlkit` command (also `python -m diamlkit`):
+
+```
+diamlkit validate FILE [--for-export] [--strict]   # exit status 1 on errors
+diamlkit show FILE | stats FILE                    # readable listing / counts and open acts
+diamlkit convert SRC DST                           # .json  .xml/.diaml  .eaf
+diamlkit csv FILE OUT.csv [--components]
+diamlkit taxonomy [--dimension D] [--search TEXT]  # which communicative functions exist
+diamlkit new FILE --participants A B [--media talk.mp4]
+diamlkit annotate FILE [--participants A B] [--annotator mod:Name] [--segmenter mod:Name] [-o OUT]
+```
+
+`annotate` is an interactive session. It creates `FILE` if needed (with `--participants`), continues it otherwise, and saves
+after every change:
+
+```
+> customer: Is the blue one in stock?          (time-aligned media: clerk@4200-4900: Yes.)
+fs3  customer text chars 17-42  "Is the blue one in stock?"
+  act> propositionalQuestion
+  da3  customer -> clerk  task/propositionalQuestion
+  act>                                          (empty line: next utterance)
+> clerk: Yes, we have two.
+  awaiting your response: da3 propositionalQuestion (-> answer, confirm, disconfirm)
+  act> confirm cert=uncertain
+  (linked to da3; override with re=...)
+  da4  clerk -> customer  task/confirm [uncertain]  responds to da3
+```
+
+Typed dialogue is kept as a text transcript next to the file (`FILE.txt`); `?` and `?term` list or search functions, `:help` shows
+the other commands (`:open`, `:undo`, `:accept`, `:reject`, `:act`, `:text`, `:check` ...). With `--annotator` the injected logic
+proposes acts for every utterance, and you review them (`:accept all`, `:reject da4`); with `--segmenter` it also decides how a turn is
+split into segments. Both options import and run your code, which is what you want but means they are as trusted as any script you run.
+An `.eaf` input is never overwritten: pass `-o`.
+
 ## Plugging in the annotation logic
 
 diamlkit does not decide what the acts are. An *annotator* does, and you inject it: a function

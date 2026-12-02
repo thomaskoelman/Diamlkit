@@ -321,6 +321,17 @@ and annotation and annotate exactly the new segments. `RawTurn` / `RawEvent` are
 reference implementation (time spans are divided in proportion to character positions, which a segmenter with word timings should replace).
 Segments carry no provenance in the model, so segmenter output is not marked as proposed.
 
+## 5f. Command line and interactive session (`cli.py`, `repl.py`)
+
+`diamlkit` (console script, also `python -m diamlkit`) offers `validate`, `show`, `stats`, `convert`, `csv`, `taxonomy`, `new` and `annotate`; errors exit with
+status 2 and `error: ...` on stderr, `validate` exits 1 on errors (or warnings with `--strict`). `annotate` runs `InteractiveSession`: a line loop over an
+`AnnotationBuilder` with injectable `read`/`write`. Utterances are `participant: text` (text transcript mode: char spans over a sidecar `FILE.txt`, to which the
+text is appended) or `participant@start-end: text` (media mode). Segmentation is a segmenter plug-in (default: one segment per utterance) and annotation is either an
+injected annotator (acts arrive as `proposed`, reviewed with `:accept` / `:reject`) or the human prompt (`function key=value ...`, provenance `human`, `re=` linked
+automatically when exactly one open act fits). `--annotator` / `--segmenter` take `module:name` (class, instance or function) and execute that code. The file is saved
+only when the annotation changed; an `.eaf` input needs `-o` and is never overwritten. Limits: line-based, no editing of transcript text in the sidecar when undoing,
+async plug-ins run through `asyncio.run` per call.
+
 ## 6. I/O
 
 Implemented in `diamlkit.io`: `json_io` and `diaml_xml` each offer `dumps`/`loads`/`dump`/`load`, and `load_annotation`/`save_annotation`
@@ -361,5 +372,5 @@ not be fetched here): open an exported file in ELAN before relying on it. TextGr
 1. `model.py` + `taxonomy.py` + JSON taxonomy data for 2012, with tests.
 2. `validate.py`.
 3. (done) JSON I/O and DiAML-style XML I/O with round-trip tests.
-4. (ELAN import/export done, see section 6) a CLI (`validate`, `convert`).
+4. (done) ELAN import/export (section 6), pluggable segmentation (5e), CLI and interactive session (5f).
 5. Annotation assistance (pre-segmentation, suggestions, agreement metrics).

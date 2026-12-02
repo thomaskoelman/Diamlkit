@@ -160,3 +160,47 @@ class Taxonomy:
             f"Taxonomy({self.edition!r}, {len(self.dimensions)} dimensions, "
             f"{len(self.functions)} functions)"
         )
+
+
+def format_taxonomy(tax: Taxonomy, *, dimension: str | None = None, search: str | None = None) -> str:
+    """A readable listing: the general-purpose hierarchy, then dimension-specific functions.
+
+    ``dimension`` restricts to functions usable in that dimension; ``search`` keeps
+    functions whose id or label contains the text (case-insensitive).
+    """
+    if dimension is not None and dimension not in tax.dimensions:
+        raise TaxonomyError(f"unknown dimension {dimension!r} (known: {', '.join(tax.dimensions)})")
+    needle = search.lower() if search else None
+    wanted = {f.id for f in tax.functions.values()
+              if (dimension is None or tax.allowed(f.id, dimension))
+              and (needle is None or needle in f.id.lower() or needle in f.label.lower())}
+    lines: list[str] = []
+
+    def walk(fid: str, depth: int) -> None:
+        f = tax.functions[fid]
+        mark = "" if fid in wanted else None
+        if mark is not None:
+            lines.append("  " * (depth + 1) + fid + (f"   (responds to {f.responsive_to})" if f.responsive_to else ""))
+        for child in tax.children(fid):
+            if child.dimension is None:
+                walk(child.id, depth + (1 if mark is not None else 0))
+
+    general = [f.id for f in tax.functions.values() if f.dimension is None and f.parent is None]
+    body: list[str] = []
+    for root in general:
+        lines.clear()
+        walk(root, 0)
+        body.extend(lines)
+    out = []
+    if body:
+        out.append("general-purpose (any dimension):")
+        out.extend(body)
+    for dim_id, dim in tax.dimensions.items():
+        if dimension is not None and dim_id != dimension:
+            continue
+        ids = [f.id for f in tax.functions.values() if f.dimension == dim_id and f.id in wanted]
+        if ids:
+            out.append(f"{dim_id}: " + ", ".join(
+                i + (f" (responds to {tax.functions[i].responsive_to})" if tax.functions[i].responsive_to else "")
+                for i in ids))
+    return "\n".join(out) if out else "no matching functions"
