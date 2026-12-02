@@ -1,0 +1,130 @@
+conversation_id,act_id,segment_ids,sender,addressees,other_participants,dimension,function,certainty,conditionality,sentiment,responds_to,feedback_on,start_ms,end_ms,modalities,source,annotator,confidence,status,text
+gold-01-sourdough,a1.1.1,s1.1,Ana,Ben,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,My starter smells like nail polish remover.
+gold-01-sourdough,a2.1.1,s2.1,Ben,Ana,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,That means it's hungry.
+gold-01-sourdough,a3.1.1,s3.1,Ana,Ben,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,I fed it yesterday.
+gold-01-sourdough,a4.1.1,s4.1,Ben,Ana,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,How warm is your kitchen?
+gold-01-sourdough,a5.1.1,s5.1,Ana,Ben,,task,answer,uncertain,,,a4.1.1,,,,text,model,llm-draft-1,,proposed,About twenty-six degrees.
+gold-01-sourdough,a6.1.1,s6.1,Ben,Ana,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,Then once a day isn't enough.
+gold-01-sourdough,a7.1.1,s7.1,Ana,Ben,,task,checkQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Twice a day?
+gold-01-sourdough,a7.2.1,s7.2,Ana,Ben,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,It's more demanding than my cat.
+gold-01-sourdough,a8.1.1,s8.1,Ben,Ana,,task,suggest,,,,,,,,text,model,llm-draft-1,,proposed,Or keep it in the fridge.
+gold-01-sourdough,a9.1.1,s9.1,Ana,Ben,,task,propositionalQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Won't that kill it?
+gold-01-sourdough,a10.1.1,s10.1,Ben,Ana,,task,disconfirm,,,,a9.1.1,,,,text,model,llm-draft-1,,proposed,"No,"
+gold-01-sourdough,a10.2.1,s10.2,Ben,Ana,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,it just slows down.
+gold-01-sourdough,a11.1.1,s11.1,Ana,Ben,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,And the grey liquid on top?
+gold-01-sourdough,a12.1.1,s12.1,Ben,Ana,,task,answer,,,,a11.1.1,,,,text,model,llm-draft-1,,proposed,Alcohol.
+gold-01-sourdough,a12.2.1,s12.2,Ben,Ana,,task,suggest,,,,,,,,text,model,llm-draft-1,,proposed,Pour it off or stir it in.
+gold-01-sourdough,a13.1.1,s13.1,Ana,Ben,,task,choiceQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Which is better?
+gold-01-sourdough,a14.1.1,s14.1,Ben,Ana,,task,answer,,,,a13.1.1,,,,text,model,llm-draft-1,,proposed,"Stir for sour, pour for mild."
+gold-01-sourdough,a15.1.1,s15.1,Ana,Ben,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,My last loaf was a frisbee.
+gold-01-sourdough,a16.1.1,s16.1,Ben,Ana,,task,propositionalQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Did the starter double before you used it?
+gold-01-sourdough,a17.1.1,s17.1,Ana,Ben,,task,answer,uncertain,,,a16.1.1,,,,text,model,llm-draft-1,,proposed,It sort of thought about it.
+gold-01-sourdough,a18.1.1,s18.1,Ben,Ana,,task,suggest,,,,,,,,text,model,llm-draft-1,,proposed,Wait until it really does.
+gold-01-sourdough,a19.1.1,s19.1,Ana,Ben,,task,acceptSuggestion,,,,a18.1.1,,,,text,model,llm-draft-1,,proposed,Fine.
+gold-01-sourdough,a19.2.1,s19.2,Ana,Ben,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,"Patience, the missing ingredient."
+gold-02-mars,a1.1.1,s1.1,Teacher,Pupil,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Why would living on Mars be hard?
+gold-02-mars,a2.1.1,s2.1,Pupil,Teacher,,task,answer,,,,a1.1.1,,,,text,model,llm-draft-1,,proposed,No pizza delivery.
+gold-02-mars,a3.1.1,s3.1,Teacher,Pupil,,task,agreement,,,,,,,,text,model,llm-draft-1,,proposed,True.
+gold-02-mars,a3.2.1,s3.2,Teacher,Pupil,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,What else?
+gold-02-mars,a4.1.1,s4.1,Pupil,Teacher,,task,answer,,,,a3.2.1,,,,text,model,llm-draft-1,,proposed,You can't breathe the air.
+gold-02-mars,a5.1.1,s5.1,Teacher,Pupil,,task,agreement,,,,,,,,text,model,llm-draft-1,,proposed,"Right,"
+gold-02-mars,a5.2.1,s5.2,Teacher,Pupil,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,it's mostly carbon dioxide.
+gold-02-mars,a6.1.1,s6.1,Pupil,Teacher,,task,propositionalQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Could we plant lots of trees?
+gold-02-mars,a7.1.1,s7.1,Teacher,Pupil,,task,disconfirm,,,,a6.1.1,,,,text,model,llm-draft-1,,proposed,"Outside they'd freeze, and the air is too thin."
+gold-02-mars,a8.1.1,s8.1,Pupil,Teacher,,task,propositionalQuestion,,,,,,,,text,model,llm-draft-1,,proposed,What about inside a big dome?
+gold-02-mars,a9.1.1,s9.1,Teacher,Pupil,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,That's a much better idea.
+gold-02-mars,a10.1.1,s10.1,Pupil,Teacher,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,How long is a day there?
+gold-02-mars,a11.1.1,s11.1,Teacher,Pupil,,task,answer,,,,a10.1.1,,,,text,model,llm-draft-1,,proposed,A little over twenty-four hours.
+gold-02-mars,a12.1.1,s12.1,Pupil,Teacher,,task,checkQuestion,,,,,,,,text,model,llm-draft-1,,proposed,So bedtime is the same.
+gold-02-mars,a13.1.1,s13.1,Teacher,Pupil,,task,answer,uncertain,,,a12.1.1,,,,text,model,llm-draft-1,,proposed,Almost.
+gold-02-mars,a13.2.1,s13.2,Teacher,Pupil,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,"A year is nearly twice as long, though."
+gold-02-mars,a14.1.1,s14.1,Pupil,Teacher,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,Fewer birthdays!
+gold-02-mars,a15.1.1,s15.1,Teacher,Pupil,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,But each one worth the wait.
+gold-02-mars,a16.1.1,s16.1,Pupil,Teacher,,task,propositionalQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Can I jump higher there?
+gold-02-mars,a17.1.1,s17.1,Teacher,Pupil,,task,confirm,,,,a16.1.1,,,,text,model,llm-draft-1,,proposed,"Yes,"
+gold-02-mars,a17.2.1,s17.2,Teacher,Pupil,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,gravity is a bit over a third of ours.
+gold-02-mars,a18.1.1,s18.1,Pupil,Teacher,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,Then I'm going.
+gold-02-mars,a19.1.1,s19.1,Teacher,Pupil,,task,instruct,,,,,,,,text,model,llm-draft-1,,proposed,Finish your homework first.
+gold-03-job-interview,a1.1.1,s1.1,Interviewer,Candidate,,task,request,,,,,,,,text,model,llm-draft-1,,proposed,Tell me about a mistake you made.
+gold-03-job-interview,a2.1.1,s2.1,Candidate,Interviewer,,task,acceptRequest,,,,a1.1.1,,,,text,model,llm-draft-1,,proposed,I once emailed a draft price list to a client.
+gold-03-job-interview,a2.1.2,s2.1,Candidate,Interviewer,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,I once emailed a draft price list to a client.
+gold-03-job-interview,a3.1.1,s3.1,Interviewer,Candidate,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,What happened next?
+gold-03-job-interview,a4.1.1,s4.1,Candidate,Interviewer,,task,answer,,,,a3.1.1,,,,text,model,llm-draft-1,,proposed,I called them within ten minutes.
+gold-03-job-interview,a5.1.1,s5.1,Interviewer,Candidate,,task,propositionalQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Not an email?
+gold-03-job-interview,a6.1.1,s6.1,Candidate,Interviewer,,task,confirm,,,,a5.1.1,,,,text,model,llm-draft-1,,proposed,A second email felt like more of the problem.
+gold-03-job-interview,a7.1.1,s7.1,Interviewer,Candidate,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,And how did they react?
+gold-03-job-interview,a8.1.1,s8.1,Candidate,Interviewer,,task,answer,,,,a7.1.1,,,,text,model,llm-draft-1,,proposed,"They laughed, then negotiated hard."
+gold-03-job-interview,a9.1.1,s9.1,Interviewer,Candidate,,task,propositionalQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Did you give in?
+gold-03-job-interview,a10.1.1,s10.1,Candidate,Interviewer,,task,answer,,,,a9.1.1,,,,text,model,llm-draft-1,,proposed,Partly.
+gold-03-job-interview,a10.2.1,s10.2,Candidate,Interviewer,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,The draft was lower than the final.
+gold-03-job-interview,a11.1.1,s11.1,Interviewer,Candidate,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,What changed afterwards?
+gold-03-job-interview,a12.1.1,s12.1,Candidate,Interviewer,,task,answer,,,,a11.1.1,,,,text,model,llm-draft-1,,proposed,Drafts now live in a separate folder.
+gold-03-job-interview,a13.1.1,s13.1,Interviewer,Candidate,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,Simple.
+gold-03-job-interview,a14.1.1,s14.1,Candidate,Interviewer,,task,agreement,,,,,,,,text,model,llm-draft-1,,proposed,Simple things get followed.
+gold-03-job-interview,a15.1.1,s15.1,Interviewer,Candidate,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Why leave your current job?
+gold-03-job-interview,a16.1.1,s16.1,Candidate,Interviewer,,task,answer,,,,a15.1.1,,,,text,model,llm-draft-1,,proposed,I've stopped being surprised by it.
+gold-03-job-interview,a17.1.1,s17.1,Interviewer,Candidate,,task,offer,,,,,,,,text,model,llm-draft-1,,proposed,We can offer plenty of surprises.
+gold-03-job-interview,a18.1.1,s18.1,Candidate,Interviewer,,task,propositionalQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Good ones?
+gold-03-job-interview,a19.1.1,s19.1,Interviewer,Candidate,,task,answer,,,,a18.1.1,,,,text,model,llm-draft-1,,proposed,A fair mix.
+gold-04-houseplants,a1.1.1,s1.1,Nadia,Joost,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,The leaves on my monstera are turning yellow.
+gold-04-houseplants,a2.1.1,s2.1,Joost,Nadia,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,How often do you water it?
+gold-04-houseplants,a3.1.1,s3.1,Nadia,Joost,,task,answer,,,,a2.1.1,,,,text,model,llm-draft-1,,proposed,Whenever I feel guilty.
+gold-04-houseplants,a4.1.1,s4.1,Joost,Nadia,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,And how often is that?
+gold-04-houseplants,a5.1.1,s5.1,Nadia,Joost,,task,answer,,,,a4.1.1,,,,text,model,llm-draft-1,,proposed,Daily.
+gold-04-houseplants,a6.1.1,s6.1,Joost,Nadia,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,There's your problem.
+gold-04-houseplants,a7.1.1,s7.1,Nadia,Joost,,task,checkQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Too much love?
+gold-04-houseplants,a8.1.1,s8.1,Joost,Nadia,,task,correction,,,,,,,,text,model,llm-draft-1,,proposed,Too much water.
+gold-04-houseplants,a8.2.1,s8.2,Joost,Nadia,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,The roots need air.
+gold-04-houseplants,a9.1.1,s9.1,Nadia,Joost,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,How do I know when it's thirsty?
+gold-04-houseplants,a10.1.1,s10.1,Joost,Nadia,,task,answer,,,,a9.1.1,,,,text,model,llm-draft-1,,proposed,Stick a finger in the soil.
+gold-04-houseplants,a11.1.1,s11.1,Nadia,Joost,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,How deep?
+gold-04-houseplants,a12.1.1,s12.1,Joost,Nadia,,task,answer,,,,a11.1.1,,,,text,model,llm-draft-1,,proposed,A few centimetres.
+gold-04-houseplants,a12.2.1,s12.2,Joost,Nadia,,task,suggest,,conditional,,,,,,text,model,llm-draft-1,,proposed,"If it's damp, wait."
+gold-04-houseplants,a13.1.1,s13.1,Nadia,Joost,,task,propositionalQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Should I repot it?
+gold-04-houseplants,a14.1.1,s14.1,Joost,Nadia,,task,answer,,conditional,,a13.1.1,,,,text,model,llm-draft-1,,proposed,Only if the roots are rotting or crowded.
+gold-04-houseplants,a15.1.1,s15.1,Nadia,Joost,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,What does rot look like?
+gold-04-houseplants,a16.1.1,s16.1,Joost,Nadia,,task,answer,,,,a15.1.1,,,,text,model,llm-draft-1,,proposed,"Brown, soft and smelly."
+gold-04-houseplants,a17.1.1,s17.1,Nadia,Joost,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,Like my confidence.
+gold-04-houseplants,a18.1.1,s18.1,Joost,Nadia,,task,suggest,,,,,,,,text,model,llm-draft-1,,proposed,Trim the bad bits and use fresh mix.
+gold-04-houseplants,a19.1.1,s19.1,Nadia,Joost,,task,promise,,,,,,,,text,model,llm-draft-1,,proposed,I'll report back from the plant hospital.
+gold-05-chess,a1.1.1,s1.1,Omar,Lina,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,You took my queen.
+gold-05-chess,a2.1.1,s2.1,Lina,Omar,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,You left her there.
+gold-05-chess,a3.1.1,s3.1,Omar,Lina,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,I was setting a trap.
+gold-05-chess,a4.1.1,s4.1,Lina,Omar,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,For whom?
+gold-05-chess,a5.1.1,s5.1,Omar,Lina,,task,answer,,,,a4.1.1,,,,text,model,llm-draft-1,,proposed,"Mostly for myself, it turns out."
+gold-05-chess,a6.1.1,s6.1,Lina,Omar,,task,offer,,,,,,,,text,model,llm-draft-1,,proposed,Want to take it back?
+gold-05-chess,a7.1.1,s7.1,Omar,Lina,,task,declineOffer,,,,a6.1.1,,,,text,model,llm-draft-1,,proposed,"No,"
+gold-05-chess,a7.2.1,s7.2,Omar,Lina,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,I need to suffer to learn.
+gold-05-chess,a8.1.1,s8.1,Lina,Omar,,task,suggest,,,,,,,,text,model,llm-draft-1,,proposed,Look at your knight.
+gold-05-chess,a9.1.1,s9.1,Omar,Lina,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,What about it?
+gold-05-chess,a10.1.1,s10.1,Lina,Omar,,task,answer,,,,a9.1.1,,,,text,model,llm-draft-1,,proposed,It can fork my king and rook.
+gold-05-chess,a11.1.1,s11.1,Omar,Lina,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Where?
+gold-05-chess,a12.1.1,s12.1,Lina,Omar,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,I'm not drawing you a map.
+gold-05-chess,a13.1.1,s13.1,Omar,Lina,,autoFeedback,autoPositive,,,,,s10.1,,,text,model,llm-draft-1,,proposed,Oh.
+gold-05-chess,a13.2.1,s13.2,Omar,Lina,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,"Oh, that's lovely."
+gold-05-chess,a14.1.1,s14.1,Lina,Omar,,task,suggest,,,,,,,,text,model,llm-draft-1,,proposed,Don't celebrate yet.
+gold-05-chess,a15.1.1,s15.1,Omar,Lina,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Why not?
+gold-05-chess,a16.1.1,s16.1,Lina,Omar,,task,answer,,,,a15.1.1,,,,text,model,llm-draft-1,,proposed,Your back rank is wide open.
+gold-05-chess,a17.1.1,s17.1,Omar,Lina,,task,propositionalQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Is that a threat?
+gold-05-chess,a18.1.1,s18.1,Lina,Omar,,task,disconfirm,,,,a17.1.1,,,,text,model,llm-draft-1,,proposed,It's a forecast.
+gold-05-chess,a19.1.1,s19.1,Omar,Lina,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,I resign with dignity.
+gold-06-train-delay,a1.1.1,s1.1,Passenger,Staff,,task,propositionalQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Is the 8:14 still coming?
+gold-06-train-delay,a2.1.1,s2.1,Staff,Passenger,,task,answer,uncertain,,,a1.1.1,,,,text,model,llm-draft-1,,proposed,"It's coming, in a philosophical sense."
+gold-06-train-delay,a3.1.1,s3.1,Passenger,Staff,,task,propositionalQuestion,,,,,,,,text,model,llm-draft-1,,proposed,And in a practical sense?
+gold-06-train-delay,a4.1.1,s4.1,Staff,Passenger,,task,answer,,,,a3.1.1,,,,text,model,llm-draft-1,,proposed,Twenty-five minutes late.
+gold-06-train-delay,a5.1.1,s5.1,Passenger,Staff,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,What happened?
+gold-06-train-delay,a6.1.1,s6.1,Staff,Passenger,,task,answer,,,,a5.1.1,,,,text,model,llm-draft-1,,proposed,Signal failure further down the line.
+gold-06-train-delay,a7.1.1,s7.1,Passenger,Staff,,task,propositionalQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Can I take another route?
+gold-06-train-delay,a8.1.1,s8.1,Staff,Passenger,,task,answer,,,,a7.1.1,,,,text,model,llm-draft-1,,proposed,"There's a bus,"
+gold-06-train-delay,a8.2.1,s8.2,Staff,Passenger,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,but it's slower.
+gold-06-train-delay,a9.1.1,s9.1,Passenger,Staff,,task,setQuestion,,,,,,,,text,model,llm-draft-1,,proposed,How much slower?
+gold-06-train-delay,a10.1.1,s10.1,Staff,Passenger,,task,answer,,,,a9.1.1,,,,text,model,llm-draft-1,,proposed,Enough that you'd wave at this train.
+gold-06-train-delay,a11.1.1,s11.1,Passenger,Staff,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,"I'll stay, then."
+gold-06-train-delay,a12.1.1,s12.1,Staff,Passenger,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,Wise choice.
+gold-06-train-delay,a13.1.1,s13.1,Passenger,Staff,,task,propositionalQuestion,,,,,,,,text,model,llm-draft-1,,proposed,Is there coffee?
+gold-06-train-delay,a14.1.1,s14.1,Staff,Passenger,,task,answer,,,,a13.1.1,,,,text,model,llm-draft-1,,proposed,The machine takes cards only.
+gold-06-train-delay,a15.1.1,s15.1,Passenger,Staff,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,"Finally, some good news."
+gold-06-train-delay,a16.1.1,s16.1,Staff,Passenger,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,It is also out of milk.
+gold-06-train-delay,a17.1.1,s17.1,Passenger,Staff,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,You giveth and you taketh away.
+gold-06-train-delay,a18.1.1,s18.1,Staff,Passenger,,task,inform,,,,,,,,text,model,llm-draft-1,,proposed,I only announceth.
+gold-06-train-delay,a19.1.1,s19.1,Passenger,Staff,,socialObligationsManagement,thanking,,,,,,,,text,model,llm-draft-1,,proposed,Thanks anyway.

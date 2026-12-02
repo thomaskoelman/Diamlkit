@@ -1,0 +1,767 @@
+{
+  "format": "diamlkit-json",
+  "version": 1,
+  "taxonomy": "iso24617-2:2012",
+  "conversation": {
+    "id": "gold-04-houseplants",
+    "language": "en",
+    "participants": [
+      {
+        "id": "Nadia"
+      },
+      {
+        "id": "Joost"
+      }
+    ],
+    "media": [
+      {
+        "id": "transcript",
+        "uri": "04-houseplants.txt",
+        "kind": "text"
+      }
+    ]
+  },
+  "segments": [
+    {
+      "id": "s1.1",
+      "text": "The leaves on my monstera are turning yellow.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 7,
+            "end": 52
+          },
+          "modality": "text",
+          "participant_id": "Nadia"
+        }
+      ]
+    },
+    {
+      "id": "s2.1",
+      "text": "How often do you water it?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 60,
+            "end": 86
+          },
+          "modality": "text",
+          "participant_id": "Joost"
+        }
+      ]
+    },
+    {
+      "id": "s3.1",
+      "text": "Whenever I feel guilty.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 94,
+            "end": 117
+          },
+          "modality": "text",
+          "participant_id": "Nadia"
+        }
+      ]
+    },
+    {
+      "id": "s4.1",
+      "text": "And how often is that?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 125,
+            "end": 147
+          },
+          "modality": "text",
+          "participant_id": "Joost"
+        }
+      ]
+    },
+    {
+      "id": "s5.1",
+      "text": "Daily.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 155,
+            "end": 161
+          },
+          "modality": "text",
+          "participant_id": "Nadia"
+        }
+      ]
+    },
+    {
+      "id": "s6.1",
+      "text": "There's your problem.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 169,
+            "end": 190
+          },
+          "modality": "text",
+          "participant_id": "Joost"
+        }
+      ]
+    },
+    {
+      "id": "s7.1",
+      "text": "Too much love?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 198,
+            "end": 212
+          },
+          "modality": "text",
+          "participant_id": "Nadia"
+        }
+      ]
+    },
+    {
+      "id": "s8.1",
+      "text": "Too much water.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 220,
+            "end": 235
+          },
+          "modality": "text",
+          "participant_id": "Joost"
+        }
+      ]
+    },
+    {
+      "id": "s8.2",
+      "text": "The roots need air.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 236,
+            "end": 255
+          },
+          "modality": "text",
+          "participant_id": "Joost"
+        }
+      ]
+    },
+    {
+      "id": "s9.1",
+      "text": "How do I know when it's thirsty?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 263,
+            "end": 295
+          },
+          "modality": "text",
+          "participant_id": "Nadia"
+        }
+      ]
+    },
+    {
+      "id": "s10.1",
+      "text": "Stick a finger in the soil.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 303,
+            "end": 330
+          },
+          "modality": "text",
+          "participant_id": "Joost"
+        }
+      ]
+    },
+    {
+      "id": "s11.1",
+      "text": "How deep?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 338,
+            "end": 347
+          },
+          "modality": "text",
+          "participant_id": "Nadia"
+        }
+      ]
+    },
+    {
+      "id": "s12.1",
+      "text": "A few centimetres.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 355,
+            "end": 373
+          },
+          "modality": "text",
+          "participant_id": "Joost"
+        }
+      ]
+    },
+    {
+      "id": "s12.2",
+      "text": "If it's damp, wait.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 374,
+            "end": 393
+          },
+          "modality": "text",
+          "participant_id": "Joost"
+        }
+      ]
+    },
+    {
+      "id": "s13.1",
+      "text": "Should I repot it?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 401,
+            "end": 419
+          },
+          "modality": "text",
+          "participant_id": "Nadia"
+        }
+      ]
+    },
+    {
+      "id": "s14.1",
+      "text": "Only if the roots are rotting or crowded.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 427,
+            "end": 468
+          },
+          "modality": "text",
+          "participant_id": "Joost"
+        }
+      ]
+    },
+    {
+      "id": "s15.1",
+      "text": "What does rot look like?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 476,
+            "end": 500
+          },
+          "modality": "text",
+          "participant_id": "Nadia"
+        }
+      ]
+    },
+    {
+      "id": "s16.1",
+      "text": "Brown, soft and smelly.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 508,
+            "end": 531
+          },
+          "modality": "text",
+          "participant_id": "Joost"
+        }
+      ]
+    },
+    {
+      "id": "s17.1",
+      "text": "Like my confidence.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 539,
+            "end": 558
+          },
+          "modality": "text",
+          "participant_id": "Nadia"
+        }
+      ]
+    },
+    {
+      "id": "s18.1",
+      "text": "Trim the bad bits and use fresh mix.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 566,
+            "end": 602
+          },
+          "modality": "text",
+          "participant_id": "Joost"
+        }
+      ]
+    },
+    {
+      "id": "s19.1",
+      "text": "I'll report back from the plant hospital.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 610,
+            "end": 651
+          },
+          "modality": "text",
+          "participant_id": "Nadia"
+        }
+      ]
+    }
+  ],
+  "dialogue_acts": [
+    {
+      "id": "a1.1.1",
+      "segment_ids": [
+        "s1.1"
+      ],
+      "sender_id": "Nadia",
+      "addressee_ids": [
+        "Joost"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a2.1.1",
+      "segment_ids": [
+        "s2.1"
+      ],
+      "sender_id": "Joost",
+      "addressee_ids": [
+        "Nadia"
+      ],
+      "dimension": "task",
+      "function": "setQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a3.1.1",
+      "segment_ids": [
+        "s3.1"
+      ],
+      "sender_id": "Nadia",
+      "addressee_ids": [
+        "Joost"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a4.1.1",
+      "segment_ids": [
+        "s4.1"
+      ],
+      "sender_id": "Joost",
+      "addressee_ids": [
+        "Nadia"
+      ],
+      "dimension": "task",
+      "function": "setQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a5.1.1",
+      "segment_ids": [
+        "s5.1"
+      ],
+      "sender_id": "Nadia",
+      "addressee_ids": [
+        "Joost"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a6.1.1",
+      "segment_ids": [
+        "s6.1"
+      ],
+      "sender_id": "Joost",
+      "addressee_ids": [
+        "Nadia"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a7.1.1",
+      "segment_ids": [
+        "s7.1"
+      ],
+      "sender_id": "Nadia",
+      "addressee_ids": [
+        "Joost"
+      ],
+      "dimension": "task",
+      "function": "checkQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a8.1.1",
+      "segment_ids": [
+        "s8.1"
+      ],
+      "sender_id": "Joost",
+      "addressee_ids": [
+        "Nadia"
+      ],
+      "dimension": "task",
+      "function": "correction",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a8.2.1",
+      "segment_ids": [
+        "s8.2"
+      ],
+      "sender_id": "Joost",
+      "addressee_ids": [
+        "Nadia"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a9.1.1",
+      "segment_ids": [
+        "s9.1"
+      ],
+      "sender_id": "Nadia",
+      "addressee_ids": [
+        "Joost"
+      ],
+      "dimension": "task",
+      "function": "setQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a10.1.1",
+      "segment_ids": [
+        "s10.1"
+      ],
+      "sender_id": "Joost",
+      "addressee_ids": [
+        "Nadia"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a11.1.1",
+      "segment_ids": [
+        "s11.1"
+      ],
+      "sender_id": "Nadia",
+      "addressee_ids": [
+        "Joost"
+      ],
+      "dimension": "task",
+      "function": "setQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a12.1.1",
+      "segment_ids": [
+        "s12.1"
+      ],
+      "sender_id": "Joost",
+      "addressee_ids": [
+        "Nadia"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a12.2.1",
+      "segment_ids": [
+        "s12.2"
+      ],
+      "sender_id": "Joost",
+      "addressee_ids": [
+        "Nadia"
+      ],
+      "dimension": "task",
+      "function": "suggest",
+      "qualifiers": {
+        "conditionality": "conditional"
+      },
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a13.1.1",
+      "segment_ids": [
+        "s13.1"
+      ],
+      "sender_id": "Nadia",
+      "addressee_ids": [
+        "Joost"
+      ],
+      "dimension": "task",
+      "function": "propositionalQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a14.1.1",
+      "segment_ids": [
+        "s14.1"
+      ],
+      "sender_id": "Joost",
+      "addressee_ids": [
+        "Nadia"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "qualifiers": {
+        "conditionality": "conditional"
+      },
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a15.1.1",
+      "segment_ids": [
+        "s15.1"
+      ],
+      "sender_id": "Nadia",
+      "addressee_ids": [
+        "Joost"
+      ],
+      "dimension": "task",
+      "function": "setQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a16.1.1",
+      "segment_ids": [
+        "s16.1"
+      ],
+      "sender_id": "Joost",
+      "addressee_ids": [
+        "Nadia"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a17.1.1",
+      "segment_ids": [
+        "s17.1"
+      ],
+      "sender_id": "Nadia",
+      "addressee_ids": [
+        "Joost"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a18.1.1",
+      "segment_ids": [
+        "s18.1"
+      ],
+      "sender_id": "Joost",
+      "addressee_ids": [
+        "Nadia"
+      ],
+      "dimension": "task",
+      "function": "suggest",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a19.1.1",
+      "segment_ids": [
+        "s19.1"
+      ],
+      "sender_id": "Nadia",
+      "addressee_ids": [
+        "Joost"
+      ],
+      "dimension": "task",
+      "function": "promise",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    }
+  ],
+  "functional_dependences": [
+    {
+      "dact_id": "a3.1.1",
+      "antecedent_ids": [
+        "a2.1.1"
+      ]
+    },
+    {
+      "dact_id": "a5.1.1",
+      "antecedent_ids": [
+        "a4.1.1"
+      ]
+    },
+    {
+      "dact_id": "a10.1.1",
+      "antecedent_ids": [
+        "a9.1.1"
+      ]
+    },
+    {
+      "dact_id": "a12.1.1",
+      "antecedent_ids": [
+        "a11.1.1"
+      ]
+    },
+    {
+      "dact_id": "a14.1.1",
+      "antecedent_ids": [
+        "a13.1.1"
+      ]
+    },
+    {
+      "dact_id": "a16.1.1",
+      "antecedent_ids": [
+        "a15.1.1"
+      ]
+    }
+  ],
+  "feedback_dependences": [],
+  "rhetorical_links": []
+}

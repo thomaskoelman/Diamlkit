@@ -1,0 +1,757 @@
+{
+  "format": "diamlkit-json",
+  "version": 1,
+  "taxonomy": "iso24617-2:2012",
+  "conversation": {
+    "id": "gold-03-job-interview",
+    "language": "en",
+    "participants": [
+      {
+        "id": "Interviewer"
+      },
+      {
+        "id": "Candidate"
+      }
+    ],
+    "media": [
+      {
+        "id": "transcript",
+        "uri": "03-job-interview.txt",
+        "kind": "text"
+      }
+    ]
+  },
+  "segments": [
+    {
+      "id": "s1.1",
+      "text": "Tell me about a mistake you made.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 13,
+            "end": 46
+          },
+          "modality": "text",
+          "participant_id": "Interviewer"
+        }
+      ]
+    },
+    {
+      "id": "s2.1",
+      "text": "I once emailed a draft price list to a client.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 58,
+            "end": 104
+          },
+          "modality": "text",
+          "participant_id": "Candidate"
+        }
+      ]
+    },
+    {
+      "id": "s3.1",
+      "text": "What happened next?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 118,
+            "end": 137
+          },
+          "modality": "text",
+          "participant_id": "Interviewer"
+        }
+      ]
+    },
+    {
+      "id": "s4.1",
+      "text": "I called them within ten minutes.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 149,
+            "end": 182
+          },
+          "modality": "text",
+          "participant_id": "Candidate"
+        }
+      ]
+    },
+    {
+      "id": "s5.1",
+      "text": "Not an email?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 196,
+            "end": 209
+          },
+          "modality": "text",
+          "participant_id": "Interviewer"
+        }
+      ]
+    },
+    {
+      "id": "s6.1",
+      "text": "A second email felt like more of the problem.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 221,
+            "end": 266
+          },
+          "modality": "text",
+          "participant_id": "Candidate"
+        }
+      ]
+    },
+    {
+      "id": "s7.1",
+      "text": "And how did they react?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 280,
+            "end": 303
+          },
+          "modality": "text",
+          "participant_id": "Interviewer"
+        }
+      ]
+    },
+    {
+      "id": "s8.1",
+      "text": "They laughed, then negotiated hard.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 315,
+            "end": 350
+          },
+          "modality": "text",
+          "participant_id": "Candidate"
+        }
+      ]
+    },
+    {
+      "id": "s9.1",
+      "text": "Did you give in?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 364,
+            "end": 380
+          },
+          "modality": "text",
+          "participant_id": "Interviewer"
+        }
+      ]
+    },
+    {
+      "id": "s10.1",
+      "text": "Partly.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 392,
+            "end": 399
+          },
+          "modality": "text",
+          "participant_id": "Candidate"
+        }
+      ]
+    },
+    {
+      "id": "s10.2",
+      "text": "The draft was lower than the final.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 400,
+            "end": 435
+          },
+          "modality": "text",
+          "participant_id": "Candidate"
+        }
+      ]
+    },
+    {
+      "id": "s11.1",
+      "text": "What changed afterwards?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 449,
+            "end": 473
+          },
+          "modality": "text",
+          "participant_id": "Interviewer"
+        }
+      ]
+    },
+    {
+      "id": "s12.1",
+      "text": "Drafts now live in a separate folder.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 485,
+            "end": 522
+          },
+          "modality": "text",
+          "participant_id": "Candidate"
+        }
+      ]
+    },
+    {
+      "id": "s13.1",
+      "text": "Simple.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 536,
+            "end": 543
+          },
+          "modality": "text",
+          "participant_id": "Interviewer"
+        }
+      ]
+    },
+    {
+      "id": "s14.1",
+      "text": "Simple things get followed.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 555,
+            "end": 582
+          },
+          "modality": "text",
+          "participant_id": "Candidate"
+        }
+      ]
+    },
+    {
+      "id": "s15.1",
+      "text": "Why leave your current job?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 596,
+            "end": 623
+          },
+          "modality": "text",
+          "participant_id": "Interviewer"
+        }
+      ]
+    },
+    {
+      "id": "s16.1",
+      "text": "I've stopped being surprised by it.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 635,
+            "end": 670
+          },
+          "modality": "text",
+          "participant_id": "Candidate"
+        }
+      ]
+    },
+    {
+      "id": "s17.1",
+      "text": "We can offer plenty of surprises.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 684,
+            "end": 717
+          },
+          "modality": "text",
+          "participant_id": "Interviewer"
+        }
+      ]
+    },
+    {
+      "id": "s18.1",
+      "text": "Good ones?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 729,
+            "end": 739
+          },
+          "modality": "text",
+          "participant_id": "Candidate"
+        }
+      ]
+    },
+    {
+      "id": "s19.1",
+      "text": "A fair mix.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 753,
+            "end": 764
+          },
+          "modality": "text",
+          "participant_id": "Interviewer"
+        }
+      ]
+    }
+  ],
+  "dialogue_acts": [
+    {
+      "id": "a1.1.1",
+      "segment_ids": [
+        "s1.1"
+      ],
+      "sender_id": "Interviewer",
+      "addressee_ids": [
+        "Candidate"
+      ],
+      "dimension": "task",
+      "function": "request",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a2.1.1",
+      "segment_ids": [
+        "s2.1"
+      ],
+      "sender_id": "Candidate",
+      "addressee_ids": [
+        "Interviewer"
+      ],
+      "dimension": "task",
+      "function": "acceptRequest",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a2.1.2",
+      "segment_ids": [
+        "s2.1"
+      ],
+      "sender_id": "Candidate",
+      "addressee_ids": [
+        "Interviewer"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a3.1.1",
+      "segment_ids": [
+        "s3.1"
+      ],
+      "sender_id": "Interviewer",
+      "addressee_ids": [
+        "Candidate"
+      ],
+      "dimension": "task",
+      "function": "setQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a4.1.1",
+      "segment_ids": [
+        "s4.1"
+      ],
+      "sender_id": "Candidate",
+      "addressee_ids": [
+        "Interviewer"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a5.1.1",
+      "segment_ids": [
+        "s5.1"
+      ],
+      "sender_id": "Interviewer",
+      "addressee_ids": [
+        "Candidate"
+      ],
+      "dimension": "task",
+      "function": "propositionalQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a6.1.1",
+      "segment_ids": [
+        "s6.1"
+      ],
+      "sender_id": "Candidate",
+      "addressee_ids": [
+        "Interviewer"
+      ],
+      "dimension": "task",
+      "function": "confirm",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a7.1.1",
+      "segment_ids": [
+        "s7.1"
+      ],
+      "sender_id": "Interviewer",
+      "addressee_ids": [
+        "Candidate"
+      ],
+      "dimension": "task",
+      "function": "setQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a8.1.1",
+      "segment_ids": [
+        "s8.1"
+      ],
+      "sender_id": "Candidate",
+      "addressee_ids": [
+        "Interviewer"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a9.1.1",
+      "segment_ids": [
+        "s9.1"
+      ],
+      "sender_id": "Interviewer",
+      "addressee_ids": [
+        "Candidate"
+      ],
+      "dimension": "task",
+      "function": "propositionalQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a10.1.1",
+      "segment_ids": [
+        "s10.1"
+      ],
+      "sender_id": "Candidate",
+      "addressee_ids": [
+        "Interviewer"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a10.2.1",
+      "segment_ids": [
+        "s10.2"
+      ],
+      "sender_id": "Candidate",
+      "addressee_ids": [
+        "Interviewer"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a11.1.1",
+      "segment_ids": [
+        "s11.1"
+      ],
+      "sender_id": "Interviewer",
+      "addressee_ids": [
+        "Candidate"
+      ],
+      "dimension": "task",
+      "function": "setQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a12.1.1",
+      "segment_ids": [
+        "s12.1"
+      ],
+      "sender_id": "Candidate",
+      "addressee_ids": [
+        "Interviewer"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a13.1.1",
+      "segment_ids": [
+        "s13.1"
+      ],
+      "sender_id": "Interviewer",
+      "addressee_ids": [
+        "Candidate"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a14.1.1",
+      "segment_ids": [
+        "s14.1"
+      ],
+      "sender_id": "Candidate",
+      "addressee_ids": [
+        "Interviewer"
+      ],
+      "dimension": "task",
+      "function": "agreement",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a15.1.1",
+      "segment_ids": [
+        "s15.1"
+      ],
+      "sender_id": "Interviewer",
+      "addressee_ids": [
+        "Candidate"
+      ],
+      "dimension": "task",
+      "function": "setQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a16.1.1",
+      "segment_ids": [
+        "s16.1"
+      ],
+      "sender_id": "Candidate",
+      "addressee_ids": [
+        "Interviewer"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a17.1.1",
+      "segment_ids": [
+        "s17.1"
+      ],
+      "sender_id": "Interviewer",
+      "addressee_ids": [
+        "Candidate"
+      ],
+      "dimension": "task",
+      "function": "offer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a18.1.1",
+      "segment_ids": [
+        "s18.1"
+      ],
+      "sender_id": "Candidate",
+      "addressee_ids": [
+        "Interviewer"
+      ],
+      "dimension": "task",
+      "function": "propositionalQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a19.1.1",
+      "segment_ids": [
+        "s19.1"
+      ],
+      "sender_id": "Interviewer",
+      "addressee_ids": [
+        "Candidate"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    }
+  ],
+  "functional_dependences": [
+    {
+      "dact_id": "a2.1.1",
+      "antecedent_ids": [
+        "a1.1.1"
+      ]
+    },
+    {
+      "dact_id": "a4.1.1",
+      "antecedent_ids": [
+        "a3.1.1"
+      ]
+    },
+    {
+      "dact_id": "a6.1.1",
+      "antecedent_ids": [
+        "a5.1.1"
+      ]
+    },
+    {
+      "dact_id": "a8.1.1",
+      "antecedent_ids": [
+        "a7.1.1"
+      ]
+    },
+    {
+      "dact_id": "a10.1.1",
+      "antecedent_ids": [
+        "a9.1.1"
+      ]
+    },
+    {
+      "dact_id": "a12.1.1",
+      "antecedent_ids": [
+        "a11.1.1"
+      ]
+    },
+    {
+      "dact_id": "a16.1.1",
+      "antecedent_ids": [
+        "a15.1.1"
+      ]
+    },
+    {
+      "dact_id": "a19.1.1",
+      "antecedent_ids": [
+        "a18.1.1"
+      ]
+    }
+  ],
+  "feedback_dependences": [],
+  "rhetorical_links": []
+}

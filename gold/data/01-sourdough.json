@@ -1,0 +1,833 @@
+{
+  "format": "diamlkit-json",
+  "version": 1,
+  "taxonomy": "iso24617-2:2012",
+  "conversation": {
+    "id": "gold-01-sourdough",
+    "language": "en",
+    "participants": [
+      {
+        "id": "Ana"
+      },
+      {
+        "id": "Ben"
+      }
+    ],
+    "media": [
+      {
+        "id": "transcript",
+        "uri": "01-sourdough.txt",
+        "kind": "text"
+      }
+    ]
+  },
+  "segments": [
+    {
+      "id": "s1.1",
+      "text": "My starter smells like nail polish remover.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 5,
+            "end": 48
+          },
+          "modality": "text",
+          "participant_id": "Ana"
+        }
+      ]
+    },
+    {
+      "id": "s2.1",
+      "text": "That means it's hungry.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 54,
+            "end": 77
+          },
+          "modality": "text",
+          "participant_id": "Ben"
+        }
+      ]
+    },
+    {
+      "id": "s3.1",
+      "text": "I fed it yesterday.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 83,
+            "end": 102
+          },
+          "modality": "text",
+          "participant_id": "Ana"
+        }
+      ]
+    },
+    {
+      "id": "s4.1",
+      "text": "How warm is your kitchen?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 108,
+            "end": 133
+          },
+          "modality": "text",
+          "participant_id": "Ben"
+        }
+      ]
+    },
+    {
+      "id": "s5.1",
+      "text": "About twenty-six degrees.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 139,
+            "end": 164
+          },
+          "modality": "text",
+          "participant_id": "Ana"
+        }
+      ]
+    },
+    {
+      "id": "s6.1",
+      "text": "Then once a day isn't enough.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 170,
+            "end": 199
+          },
+          "modality": "text",
+          "participant_id": "Ben"
+        }
+      ]
+    },
+    {
+      "id": "s7.1",
+      "text": "Twice a day?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 205,
+            "end": 217
+          },
+          "modality": "text",
+          "participant_id": "Ana"
+        }
+      ]
+    },
+    {
+      "id": "s7.2",
+      "text": "It's more demanding than my cat.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 218,
+            "end": 250
+          },
+          "modality": "text",
+          "participant_id": "Ana"
+        }
+      ]
+    },
+    {
+      "id": "s8.1",
+      "text": "Or keep it in the fridge.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 256,
+            "end": 281
+          },
+          "modality": "text",
+          "participant_id": "Ben"
+        }
+      ]
+    },
+    {
+      "id": "s9.1",
+      "text": "Won't that kill it?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 287,
+            "end": 306
+          },
+          "modality": "text",
+          "participant_id": "Ana"
+        }
+      ]
+    },
+    {
+      "id": "s10.1",
+      "text": "No,",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 312,
+            "end": 315
+          },
+          "modality": "text",
+          "participant_id": "Ben"
+        }
+      ]
+    },
+    {
+      "id": "s10.2",
+      "text": "it just slows down.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 316,
+            "end": 335
+          },
+          "modality": "text",
+          "participant_id": "Ben"
+        }
+      ]
+    },
+    {
+      "id": "s11.1",
+      "text": "And the grey liquid on top?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 341,
+            "end": 368
+          },
+          "modality": "text",
+          "participant_id": "Ana"
+        }
+      ]
+    },
+    {
+      "id": "s12.1",
+      "text": "Alcohol.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 374,
+            "end": 382
+          },
+          "modality": "text",
+          "participant_id": "Ben"
+        }
+      ]
+    },
+    {
+      "id": "s12.2",
+      "text": "Pour it off or stir it in.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 383,
+            "end": 409
+          },
+          "modality": "text",
+          "participant_id": "Ben"
+        }
+      ]
+    },
+    {
+      "id": "s13.1",
+      "text": "Which is better?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 415,
+            "end": 431
+          },
+          "modality": "text",
+          "participant_id": "Ana"
+        }
+      ]
+    },
+    {
+      "id": "s14.1",
+      "text": "Stir for sour, pour for mild.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 437,
+            "end": 466
+          },
+          "modality": "text",
+          "participant_id": "Ben"
+        }
+      ]
+    },
+    {
+      "id": "s15.1",
+      "text": "My last loaf was a frisbee.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 472,
+            "end": 499
+          },
+          "modality": "text",
+          "participant_id": "Ana"
+        }
+      ]
+    },
+    {
+      "id": "s16.1",
+      "text": "Did the starter double before you used it?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 505,
+            "end": 547
+          },
+          "modality": "text",
+          "participant_id": "Ben"
+        }
+      ]
+    },
+    {
+      "id": "s17.1",
+      "text": "It sort of thought about it.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 553,
+            "end": 581
+          },
+          "modality": "text",
+          "participant_id": "Ana"
+        }
+      ]
+    },
+    {
+      "id": "s18.1",
+      "text": "Wait until it really does.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 587,
+            "end": 613
+          },
+          "modality": "text",
+          "participant_id": "Ben"
+        }
+      ]
+    },
+    {
+      "id": "s19.1",
+      "text": "Fine.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 619,
+            "end": 624
+          },
+          "modality": "text",
+          "participant_id": "Ana"
+        }
+      ]
+    },
+    {
+      "id": "s19.2",
+      "text": "Patience, the missing ingredient.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 625,
+            "end": 658
+          },
+          "modality": "text",
+          "participant_id": "Ana"
+        }
+      ]
+    }
+  ],
+  "dialogue_acts": [
+    {
+      "id": "a1.1.1",
+      "segment_ids": [
+        "s1.1"
+      ],
+      "sender_id": "Ana",
+      "addressee_ids": [
+        "Ben"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a2.1.1",
+      "segment_ids": [
+        "s2.1"
+      ],
+      "sender_id": "Ben",
+      "addressee_ids": [
+        "Ana"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a3.1.1",
+      "segment_ids": [
+        "s3.1"
+      ],
+      "sender_id": "Ana",
+      "addressee_ids": [
+        "Ben"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a4.1.1",
+      "segment_ids": [
+        "s4.1"
+      ],
+      "sender_id": "Ben",
+      "addressee_ids": [
+        "Ana"
+      ],
+      "dimension": "task",
+      "function": "setQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a5.1.1",
+      "segment_ids": [
+        "s5.1"
+      ],
+      "sender_id": "Ana",
+      "addressee_ids": [
+        "Ben"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "qualifiers": {
+        "certainty": "uncertain"
+      },
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a6.1.1",
+      "segment_ids": [
+        "s6.1"
+      ],
+      "sender_id": "Ben",
+      "addressee_ids": [
+        "Ana"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a7.1.1",
+      "segment_ids": [
+        "s7.1"
+      ],
+      "sender_id": "Ana",
+      "addressee_ids": [
+        "Ben"
+      ],
+      "dimension": "task",
+      "function": "checkQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a7.2.1",
+      "segment_ids": [
+        "s7.2"
+      ],
+      "sender_id": "Ana",
+      "addressee_ids": [
+        "Ben"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a8.1.1",
+      "segment_ids": [
+        "s8.1"
+      ],
+      "sender_id": "Ben",
+      "addressee_ids": [
+        "Ana"
+      ],
+      "dimension": "task",
+      "function": "suggest",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a9.1.1",
+      "segment_ids": [
+        "s9.1"
+      ],
+      "sender_id": "Ana",
+      "addressee_ids": [
+        "Ben"
+      ],
+      "dimension": "task",
+      "function": "propositionalQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a10.1.1",
+      "segment_ids": [
+        "s10.1"
+      ],
+      "sender_id": "Ben",
+      "addressee_ids": [
+        "Ana"
+      ],
+      "dimension": "task",
+      "function": "disconfirm",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a10.2.1",
+      "segment_ids": [
+        "s10.2"
+      ],
+      "sender_id": "Ben",
+      "addressee_ids": [
+        "Ana"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a11.1.1",
+      "segment_ids": [
+        "s11.1"
+      ],
+      "sender_id": "Ana",
+      "addressee_ids": [
+        "Ben"
+      ],
+      "dimension": "task",
+      "function": "setQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a12.1.1",
+      "segment_ids": [
+        "s12.1"
+      ],
+      "sender_id": "Ben",
+      "addressee_ids": [
+        "Ana"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a12.2.1",
+      "segment_ids": [
+        "s12.2"
+      ],
+      "sender_id": "Ben",
+      "addressee_ids": [
+        "Ana"
+      ],
+      "dimension": "task",
+      "function": "suggest",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a13.1.1",
+      "segment_ids": [
+        "s13.1"
+      ],
+      "sender_id": "Ana",
+      "addressee_ids": [
+        "Ben"
+      ],
+      "dimension": "task",
+      "function": "choiceQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a14.1.1",
+      "segment_ids": [
+        "s14.1"
+      ],
+      "sender_id": "Ben",
+      "addressee_ids": [
+        "Ana"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a15.1.1",
+      "segment_ids": [
+        "s15.1"
+      ],
+      "sender_id": "Ana",
+      "addressee_ids": [
+        "Ben"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a16.1.1",
+      "segment_ids": [
+        "s16.1"
+      ],
+      "sender_id": "Ben",
+      "addressee_ids": [
+        "Ana"
+      ],
+      "dimension": "task",
+      "function": "propositionalQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a17.1.1",
+      "segment_ids": [
+        "s17.1"
+      ],
+      "sender_id": "Ana",
+      "addressee_ids": [
+        "Ben"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "qualifiers": {
+        "certainty": "uncertain"
+      },
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a18.1.1",
+      "segment_ids": [
+        "s18.1"
+      ],
+      "sender_id": "Ben",
+      "addressee_ids": [
+        "Ana"
+      ],
+      "dimension": "task",
+      "function": "suggest",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a19.1.1",
+      "segment_ids": [
+        "s19.1"
+      ],
+      "sender_id": "Ana",
+      "addressee_ids": [
+        "Ben"
+      ],
+      "dimension": "task",
+      "function": "acceptSuggestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a19.2.1",
+      "segment_ids": [
+        "s19.2"
+      ],
+      "sender_id": "Ana",
+      "addressee_ids": [
+        "Ben"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    }
+  ],
+  "functional_dependences": [
+    {
+      "dact_id": "a5.1.1",
+      "antecedent_ids": [
+        "a4.1.1"
+      ]
+    },
+    {
+      "dact_id": "a10.1.1",
+      "antecedent_ids": [
+        "a9.1.1"
+      ]
+    },
+    {
+      "dact_id": "a12.1.1",
+      "antecedent_ids": [
+        "a11.1.1"
+      ]
+    },
+    {
+      "dact_id": "a14.1.1",
+      "antecedent_ids": [
+        "a13.1.1"
+      ]
+    },
+    {
+      "dact_id": "a17.1.1",
+      "antecedent_ids": [
+        "a16.1.1"
+      ]
+    },
+    {
+      "dact_id": "a19.1.1",
+      "antecedent_ids": [
+        "a18.1.1"
+      ]
+    }
+  ],
+  "feedback_dependences": [],
+  "rhetorical_links": []
+}

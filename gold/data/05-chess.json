@@ -1,0 +1,762 @@
+{
+  "format": "diamlkit-json",
+  "version": 1,
+  "taxonomy": "iso24617-2:2012",
+  "conversation": {
+    "id": "gold-05-chess",
+    "language": "en",
+    "participants": [
+      {
+        "id": "Omar"
+      },
+      {
+        "id": "Lina"
+      }
+    ],
+    "media": [
+      {
+        "id": "transcript",
+        "uri": "05-chess.txt",
+        "kind": "text"
+      }
+    ]
+  },
+  "segments": [
+    {
+      "id": "s1.1",
+      "text": "You took my queen.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 6,
+            "end": 24
+          },
+          "modality": "text",
+          "participant_id": "Omar"
+        }
+      ]
+    },
+    {
+      "id": "s2.1",
+      "text": "You left her there.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 31,
+            "end": 50
+          },
+          "modality": "text",
+          "participant_id": "Lina"
+        }
+      ]
+    },
+    {
+      "id": "s3.1",
+      "text": "I was setting a trap.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 57,
+            "end": 78
+          },
+          "modality": "text",
+          "participant_id": "Omar"
+        }
+      ]
+    },
+    {
+      "id": "s4.1",
+      "text": "For whom?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 85,
+            "end": 94
+          },
+          "modality": "text",
+          "participant_id": "Lina"
+        }
+      ]
+    },
+    {
+      "id": "s5.1",
+      "text": "Mostly for myself, it turns out.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 101,
+            "end": 133
+          },
+          "modality": "text",
+          "participant_id": "Omar"
+        }
+      ]
+    },
+    {
+      "id": "s6.1",
+      "text": "Want to take it back?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 140,
+            "end": 161
+          },
+          "modality": "text",
+          "participant_id": "Lina"
+        }
+      ]
+    },
+    {
+      "id": "s7.1",
+      "text": "No,",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 168,
+            "end": 171
+          },
+          "modality": "text",
+          "participant_id": "Omar"
+        }
+      ]
+    },
+    {
+      "id": "s7.2",
+      "text": "I need to suffer to learn.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 172,
+            "end": 198
+          },
+          "modality": "text",
+          "participant_id": "Omar"
+        }
+      ]
+    },
+    {
+      "id": "s8.1",
+      "text": "Look at your knight.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 205,
+            "end": 225
+          },
+          "modality": "text",
+          "participant_id": "Lina"
+        }
+      ]
+    },
+    {
+      "id": "s9.1",
+      "text": "What about it?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 232,
+            "end": 246
+          },
+          "modality": "text",
+          "participant_id": "Omar"
+        }
+      ]
+    },
+    {
+      "id": "s10.1",
+      "text": "It can fork my king and rook.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 253,
+            "end": 282
+          },
+          "modality": "text",
+          "participant_id": "Lina"
+        }
+      ]
+    },
+    {
+      "id": "s11.1",
+      "text": "Where?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 289,
+            "end": 295
+          },
+          "modality": "text",
+          "participant_id": "Omar"
+        }
+      ]
+    },
+    {
+      "id": "s12.1",
+      "text": "I'm not drawing you a map.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 302,
+            "end": 328
+          },
+          "modality": "text",
+          "participant_id": "Lina"
+        }
+      ]
+    },
+    {
+      "id": "s13.1",
+      "text": "Oh.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 335,
+            "end": 338
+          },
+          "modality": "text",
+          "participant_id": "Omar"
+        }
+      ]
+    },
+    {
+      "id": "s13.2",
+      "text": "Oh, that's lovely.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 339,
+            "end": 357
+          },
+          "modality": "text",
+          "participant_id": "Omar"
+        }
+      ]
+    },
+    {
+      "id": "s14.1",
+      "text": "Don't celebrate yet.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 364,
+            "end": 384
+          },
+          "modality": "text",
+          "participant_id": "Lina"
+        }
+      ]
+    },
+    {
+      "id": "s15.1",
+      "text": "Why not?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 391,
+            "end": 399
+          },
+          "modality": "text",
+          "participant_id": "Omar"
+        }
+      ]
+    },
+    {
+      "id": "s16.1",
+      "text": "Your back rank is wide open.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 406,
+            "end": 434
+          },
+          "modality": "text",
+          "participant_id": "Lina"
+        }
+      ]
+    },
+    {
+      "id": "s17.1",
+      "text": "Is that a threat?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 441,
+            "end": 458
+          },
+          "modality": "text",
+          "participant_id": "Omar"
+        }
+      ]
+    },
+    {
+      "id": "s18.1",
+      "text": "It's a forecast.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 465,
+            "end": 481
+          },
+          "modality": "text",
+          "participant_id": "Lina"
+        }
+      ]
+    },
+    {
+      "id": "s19.1",
+      "text": "I resign with dignity.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 488,
+            "end": 510
+          },
+          "modality": "text",
+          "participant_id": "Omar"
+        }
+      ]
+    }
+  ],
+  "dialogue_acts": [
+    {
+      "id": "a1.1.1",
+      "segment_ids": [
+        "s1.1"
+      ],
+      "sender_id": "Omar",
+      "addressee_ids": [
+        "Lina"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a2.1.1",
+      "segment_ids": [
+        "s2.1"
+      ],
+      "sender_id": "Lina",
+      "addressee_ids": [
+        "Omar"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a3.1.1",
+      "segment_ids": [
+        "s3.1"
+      ],
+      "sender_id": "Omar",
+      "addressee_ids": [
+        "Lina"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a4.1.1",
+      "segment_ids": [
+        "s4.1"
+      ],
+      "sender_id": "Lina",
+      "addressee_ids": [
+        "Omar"
+      ],
+      "dimension": "task",
+      "function": "setQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a5.1.1",
+      "segment_ids": [
+        "s5.1"
+      ],
+      "sender_id": "Omar",
+      "addressee_ids": [
+        "Lina"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a6.1.1",
+      "segment_ids": [
+        "s6.1"
+      ],
+      "sender_id": "Lina",
+      "addressee_ids": [
+        "Omar"
+      ],
+      "dimension": "task",
+      "function": "offer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a7.1.1",
+      "segment_ids": [
+        "s7.1"
+      ],
+      "sender_id": "Omar",
+      "addressee_ids": [
+        "Lina"
+      ],
+      "dimension": "task",
+      "function": "declineOffer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a7.2.1",
+      "segment_ids": [
+        "s7.2"
+      ],
+      "sender_id": "Omar",
+      "addressee_ids": [
+        "Lina"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a8.1.1",
+      "segment_ids": [
+        "s8.1"
+      ],
+      "sender_id": "Lina",
+      "addressee_ids": [
+        "Omar"
+      ],
+      "dimension": "task",
+      "function": "suggest",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a9.1.1",
+      "segment_ids": [
+        "s9.1"
+      ],
+      "sender_id": "Omar",
+      "addressee_ids": [
+        "Lina"
+      ],
+      "dimension": "task",
+      "function": "setQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a10.1.1",
+      "segment_ids": [
+        "s10.1"
+      ],
+      "sender_id": "Lina",
+      "addressee_ids": [
+        "Omar"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a11.1.1",
+      "segment_ids": [
+        "s11.1"
+      ],
+      "sender_id": "Omar",
+      "addressee_ids": [
+        "Lina"
+      ],
+      "dimension": "task",
+      "function": "setQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a12.1.1",
+      "segment_ids": [
+        "s12.1"
+      ],
+      "sender_id": "Lina",
+      "addressee_ids": [
+        "Omar"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a13.1.1",
+      "segment_ids": [
+        "s13.1"
+      ],
+      "sender_id": "Omar",
+      "addressee_ids": [
+        "Lina"
+      ],
+      "dimension": "autoFeedback",
+      "function": "autoPositive",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a13.2.1",
+      "segment_ids": [
+        "s13.2"
+      ],
+      "sender_id": "Omar",
+      "addressee_ids": [
+        "Lina"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a14.1.1",
+      "segment_ids": [
+        "s14.1"
+      ],
+      "sender_id": "Lina",
+      "addressee_ids": [
+        "Omar"
+      ],
+      "dimension": "task",
+      "function": "suggest",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a15.1.1",
+      "segment_ids": [
+        "s15.1"
+      ],
+      "sender_id": "Omar",
+      "addressee_ids": [
+        "Lina"
+      ],
+      "dimension": "task",
+      "function": "setQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a16.1.1",
+      "segment_ids": [
+        "s16.1"
+      ],
+      "sender_id": "Lina",
+      "addressee_ids": [
+        "Omar"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a17.1.1",
+      "segment_ids": [
+        "s17.1"
+      ],
+      "sender_id": "Omar",
+      "addressee_ids": [
+        "Lina"
+      ],
+      "dimension": "task",
+      "function": "propositionalQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a18.1.1",
+      "segment_ids": [
+        "s18.1"
+      ],
+      "sender_id": "Lina",
+      "addressee_ids": [
+        "Omar"
+      ],
+      "dimension": "task",
+      "function": "disconfirm",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a19.1.1",
+      "segment_ids": [
+        "s19.1"
+      ],
+      "sender_id": "Omar",
+      "addressee_ids": [
+        "Lina"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    }
+  ],
+  "functional_dependences": [
+    {
+      "dact_id": "a5.1.1",
+      "antecedent_ids": [
+        "a4.1.1"
+      ]
+    },
+    {
+      "dact_id": "a7.1.1",
+      "antecedent_ids": [
+        "a6.1.1"
+      ]
+    },
+    {
+      "dact_id": "a10.1.1",
+      "antecedent_ids": [
+        "a9.1.1"
+      ]
+    },
+    {
+      "dact_id": "a16.1.1",
+      "antecedent_ids": [
+        "a15.1.1"
+      ]
+    },
+    {
+      "dact_id": "a18.1.1",
+      "antecedent_ids": [
+        "a17.1.1"
+      ]
+    }
+  ],
+  "feedback_dependences": [
+    {
+      "dact_id": "a13.1.1",
+      "segment_ids": [
+        "s10.1"
+      ]
+    }
+  ],
+  "rhetorical_links": []
+}

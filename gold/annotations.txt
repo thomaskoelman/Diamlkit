@@ -1,0 +1,260 @@
+// Gold-set annotations (DRAFT: every act is machine-proposed until reviewed).
+// Format: see gold/README.md. Turn lines must match corpus.txt; "|" splits a turn
+// into functional segments. Indented lines are acts of the turn above.
+//   [@N] function [re:ref,...] [fb:ref,...] [cert=..] [cond=..] [sent=..] [dim=..]
+// Refs: uT[.S[.K]] = turn T, segment S, act K (defaults 1); fb refs are uT[.S].
+
+=== 1. Sourdough ===
+Ana: My starter smells like nail polish remover.
+  inform
+Ben: That means it's hungry.
+  inform
+Ana: I fed it yesterday.
+  inform
+Ben: How warm is your kitchen?
+  setQuestion
+Ana: About twenty-six degrees.
+  answer re:u4 cert=uncertain
+Ben: Then once a day isn't enough.
+  inform
+Ana: Twice a day? | It's more demanding than my cat.
+  @1 checkQuestion
+  @2 inform
+Ben: Or keep it in the fridge.
+  suggest
+Ana: Won't that kill it?
+  propositionalQuestion
+Ben: No, | it just slows down.
+  @1 disconfirm re:u9
+  @2 inform
+Ana: And the grey liquid on top?
+  setQuestion
+Ben: Alcohol. | Pour it off or stir it in.
+  @1 answer re:u11
+  @2 suggest
+Ana: Which is better?
+  choiceQuestion
+Ben: Stir for sour, pour for mild.
+  answer re:u13
+Ana: My last loaf was a frisbee.
+  inform
+Ben: Did the starter double before you used it?
+  propositionalQuestion
+Ana: It sort of thought about it.
+  answer re:u16 cert=uncertain
+Ben: Wait until it really does.
+  suggest
+Ana: Fine. | Patience, the missing ingredient.
+  @1 acceptSuggestion re:u18
+  @2 inform
+
+=== 2. Mars ===
+Teacher: Why would living on Mars be hard?
+  setQuestion
+Pupil: No pizza delivery.
+  answer re:u1
+Teacher: True. | What else?
+  @1 agreement
+  @2 setQuestion
+Pupil: You can't breathe the air.
+  answer re:u3.2
+Teacher: Right, | it's mostly carbon dioxide.
+  @1 agreement
+  @2 inform
+Pupil: Could we plant lots of trees?
+  propositionalQuestion
+Teacher: Outside they'd freeze, and the air is too thin.
+  disconfirm re:u6
+Pupil: What about inside a big dome?
+  propositionalQuestion
+Teacher: That's a much better idea.
+  inform
+Pupil: How long is a day there?
+  setQuestion
+Teacher: A little over twenty-four hours.
+  answer re:u10
+Pupil: So bedtime is the same.
+  checkQuestion
+Teacher: Almost. | A year is nearly twice as long, though.
+  @1 answer re:u12 cert=uncertain
+  @2 inform
+Pupil: Fewer birthdays!
+  inform
+Teacher: But each one worth the wait.
+  inform
+Pupil: Can I jump higher there?
+  propositionalQuestion
+Teacher: Yes, | gravity is a bit over a third of ours.
+  @1 confirm re:u16
+  @2 inform
+Pupil: Then I'm going.
+  inform
+Teacher: Finish your homework first.
+  instruct
+
+=== 3. Job interview ===
+Interviewer: Tell me about a mistake you made.
+  request
+Candidate: I once emailed a draft price list to a client.
+  acceptRequest re:u1
+  inform
+Interviewer: What happened next?
+  setQuestion
+Candidate: I called them within ten minutes.
+  answer re:u3
+Interviewer: Not an email?
+  propositionalQuestion
+Candidate: A second email felt like more of the problem.
+  confirm re:u5
+Interviewer: And how did they react?
+  setQuestion
+Candidate: They laughed, then negotiated hard.
+  answer re:u7
+Interviewer: Did you give in?
+  propositionalQuestion
+Candidate: Partly. | The draft was lower than the final.
+  @1 answer re:u9
+  @2 inform
+Interviewer: What changed afterwards?
+  setQuestion
+Candidate: Drafts now live in a separate folder.
+  answer re:u11
+Interviewer: Simple.
+  inform
+Candidate: Simple things get followed.
+  agreement
+Interviewer: Why leave your current job?
+  setQuestion
+Candidate: I've stopped being surprised by it.
+  answer re:u15
+Interviewer: We can offer plenty of surprises.
+  offer
+Candidate: Good ones?
+  propositionalQuestion
+Interviewer: A fair mix.
+  answer re:u18
+
+=== 4. Houseplants ===
+Nadia: The leaves on my monstera are turning yellow.
+  inform
+Joost: How often do you water it?
+  setQuestion
+Nadia: Whenever I feel guilty.
+  answer re:u2
+Joost: And how often is that?
+  setQuestion
+Nadia: Daily.
+  answer re:u4
+Joost: There's your problem.
+  inform
+Nadia: Too much love?
+  checkQuestion
+Joost: Too much water. | The roots need air.
+  @1 correction
+  @2 inform
+Nadia: How do I know when it's thirsty?
+  setQuestion
+Joost: Stick a finger in the soil.
+  answer re:u9
+Nadia: How deep?
+  setQuestion
+Joost: A few centimetres. | If it's damp, wait.
+  @1 answer re:u11
+  @2 suggest cond=conditional
+Nadia: Should I repot it?
+  propositionalQuestion
+Joost: Only if the roots are rotting or crowded.
+  answer re:u13 cond=conditional
+Nadia: What does rot look like?
+  setQuestion
+Joost: Brown, soft and smelly.
+  answer re:u15
+Nadia: Like my confidence.
+  inform
+Joost: Trim the bad bits and use fresh mix.
+  suggest
+Nadia: I'll report back from the plant hospital.
+  promise
+
+=== 5. Chess ===
+Omar: You took my queen.
+  inform
+Lina: You left her there.
+  inform
+Omar: I was setting a trap.
+  inform
+Lina: For whom?
+  setQuestion
+Omar: Mostly for myself, it turns out.
+  answer re:u4
+Lina: Want to take it back?
+  offer
+Omar: No, | I need to suffer to learn.
+  @1 declineOffer re:u6
+  @2 inform
+Lina: Look at your knight.
+  suggest
+Omar: What about it?
+  setQuestion
+Lina: It can fork my king and rook.
+  answer re:u9
+Omar: Where?
+  setQuestion
+Lina: I'm not drawing you a map.
+  inform
+Omar: Oh. | Oh, that's lovely.
+  @1 autoPositive fb:u10
+  @2 inform
+Lina: Don't celebrate yet.
+  suggest
+Omar: Why not?
+  setQuestion
+Lina: Your back rank is wide open.
+  answer re:u15
+Omar: Is that a threat?
+  propositionalQuestion
+Lina: It's a forecast.
+  disconfirm re:u17
+Omar: I resign with dignity.
+  inform
+
+=== 6. Train delay ===
+Passenger: Is the 8:14 still coming?
+  propositionalQuestion
+Staff: It's coming, in a philosophical sense.
+  answer re:u1 cert=uncertain
+Passenger: And in a practical sense?
+  propositionalQuestion
+Staff: Twenty-five minutes late.
+  answer re:u3
+Passenger: What happened?
+  setQuestion
+Staff: Signal failure further down the line.
+  answer re:u5
+Passenger: Can I take another route?
+  propositionalQuestion
+Staff: There's a bus, | but it's slower.
+  @1 answer re:u7
+  @2 inform
+Passenger: How much slower?
+  setQuestion
+Staff: Enough that you'd wave at this train.
+  answer re:u9
+Passenger: I'll stay, then.
+  inform
+Staff: Wise choice.
+  inform
+Passenger: Is there coffee?
+  propositionalQuestion
+Staff: The machine takes cards only.
+  answer re:u13
+Passenger: Finally, some good news.
+  inform
+Staff: It is also out of milk.
+  inform
+Passenger: You giveth and you taketh away.
+  inform
+Staff: I only announceth.
+  inform
+Passenger: Thanks anyway.
+  thanking

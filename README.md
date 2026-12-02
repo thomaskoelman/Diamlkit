@@ -147,3 +147,9 @@ rows = to_records(ann, text={"fs1": "Is it open?"})   # one dict per act
 # import pandas as pd; pd.DataFrame(rows)
 to_csv(ann, "acts.csv")               # or components=True for one row per component
 ```
+
+## Gold set (in progress)
+
+`gold/` holds a 50-conversation corpus and the start of a hand-checkable gold
+annotation (conversations 1-6, currently unreviewed model drafts). See
+[`gold/README.md`](gold/README.md) for the format, guidelines and build script.

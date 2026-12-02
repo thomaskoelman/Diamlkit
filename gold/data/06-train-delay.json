@@ -1,0 +1,731 @@
+{
+  "format": "diamlkit-json",
+  "version": 1,
+  "taxonomy": "iso24617-2:2012",
+  "conversation": {
+    "id": "gold-06-train-delay",
+    "language": "en",
+    "participants": [
+      {
+        "id": "Passenger"
+      },
+      {
+        "id": "Staff"
+      }
+    ],
+    "media": [
+      {
+        "id": "transcript",
+        "uri": "06-train-delay.txt",
+        "kind": "text"
+      }
+    ]
+  },
+  "segments": [
+    {
+      "id": "s1.1",
+      "text": "Is the 8:14 still coming?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 11,
+            "end": 36
+          },
+          "modality": "text",
+          "participant_id": "Passenger"
+        }
+      ]
+    },
+    {
+      "id": "s2.1",
+      "text": "It's coming, in a philosophical sense.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 44,
+            "end": 82
+          },
+          "modality": "text",
+          "participant_id": "Staff"
+        }
+      ]
+    },
+    {
+      "id": "s3.1",
+      "text": "And in a practical sense?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 94,
+            "end": 119
+          },
+          "modality": "text",
+          "participant_id": "Passenger"
+        }
+      ]
+    },
+    {
+      "id": "s4.1",
+      "text": "Twenty-five minutes late.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 127,
+            "end": 152
+          },
+          "modality": "text",
+          "participant_id": "Staff"
+        }
+      ]
+    },
+    {
+      "id": "s5.1",
+      "text": "What happened?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 164,
+            "end": 178
+          },
+          "modality": "text",
+          "participant_id": "Passenger"
+        }
+      ]
+    },
+    {
+      "id": "s6.1",
+      "text": "Signal failure further down the line.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 186,
+            "end": 223
+          },
+          "modality": "text",
+          "participant_id": "Staff"
+        }
+      ]
+    },
+    {
+      "id": "s7.1",
+      "text": "Can I take another route?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 235,
+            "end": 260
+          },
+          "modality": "text",
+          "participant_id": "Passenger"
+        }
+      ]
+    },
+    {
+      "id": "s8.1",
+      "text": "There's a bus,",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 268,
+            "end": 282
+          },
+          "modality": "text",
+          "participant_id": "Staff"
+        }
+      ]
+    },
+    {
+      "id": "s8.2",
+      "text": "but it's slower.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 283,
+            "end": 299
+          },
+          "modality": "text",
+          "participant_id": "Staff"
+        }
+      ]
+    },
+    {
+      "id": "s9.1",
+      "text": "How much slower?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 311,
+            "end": 327
+          },
+          "modality": "text",
+          "participant_id": "Passenger"
+        }
+      ]
+    },
+    {
+      "id": "s10.1",
+      "text": "Enough that you'd wave at this train.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 335,
+            "end": 372
+          },
+          "modality": "text",
+          "participant_id": "Staff"
+        }
+      ]
+    },
+    {
+      "id": "s11.1",
+      "text": "I'll stay, then.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 384,
+            "end": 400
+          },
+          "modality": "text",
+          "participant_id": "Passenger"
+        }
+      ]
+    },
+    {
+      "id": "s12.1",
+      "text": "Wise choice.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 408,
+            "end": 420
+          },
+          "modality": "text",
+          "participant_id": "Staff"
+        }
+      ]
+    },
+    {
+      "id": "s13.1",
+      "text": "Is there coffee?",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 432,
+            "end": 448
+          },
+          "modality": "text",
+          "participant_id": "Passenger"
+        }
+      ]
+    },
+    {
+      "id": "s14.1",
+      "text": "The machine takes cards only.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 456,
+            "end": 485
+          },
+          "modality": "text",
+          "participant_id": "Staff"
+        }
+      ]
+    },
+    {
+      "id": "s15.1",
+      "text": "Finally, some good news.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 497,
+            "end": 521
+          },
+          "modality": "text",
+          "participant_id": "Passenger"
+        }
+      ]
+    },
+    {
+      "id": "s16.1",
+      "text": "It is also out of milk.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 529,
+            "end": 552
+          },
+          "modality": "text",
+          "participant_id": "Staff"
+        }
+      ]
+    },
+    {
+      "id": "s17.1",
+      "text": "You giveth and you taketh away.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 564,
+            "end": 595
+          },
+          "modality": "text",
+          "participant_id": "Passenger"
+        }
+      ]
+    },
+    {
+      "id": "s18.1",
+      "text": "I only announceth.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 603,
+            "end": 621
+          },
+          "modality": "text",
+          "participant_id": "Staff"
+        }
+      ]
+    },
+    {
+      "id": "s19.1",
+      "text": "Thanks anyway.",
+      "components": [
+        {
+          "anchor": {
+            "type": "char",
+            "media_id": "transcript",
+            "start": 633,
+            "end": 647
+          },
+          "modality": "text",
+          "participant_id": "Passenger"
+        }
+      ]
+    }
+  ],
+  "dialogue_acts": [
+    {
+      "id": "a1.1.1",
+      "segment_ids": [
+        "s1.1"
+      ],
+      "sender_id": "Passenger",
+      "addressee_ids": [
+        "Staff"
+      ],
+      "dimension": "task",
+      "function": "propositionalQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a2.1.1",
+      "segment_ids": [
+        "s2.1"
+      ],
+      "sender_id": "Staff",
+      "addressee_ids": [
+        "Passenger"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "qualifiers": {
+        "certainty": "uncertain"
+      },
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a3.1.1",
+      "segment_ids": [
+        "s3.1"
+      ],
+      "sender_id": "Passenger",
+      "addressee_ids": [
+        "Staff"
+      ],
+      "dimension": "task",
+      "function": "propositionalQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a4.1.1",
+      "segment_ids": [
+        "s4.1"
+      ],
+      "sender_id": "Staff",
+      "addressee_ids": [
+        "Passenger"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a5.1.1",
+      "segment_ids": [
+        "s5.1"
+      ],
+      "sender_id": "Passenger",
+      "addressee_ids": [
+        "Staff"
+      ],
+      "dimension": "task",
+      "function": "setQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a6.1.1",
+      "segment_ids": [
+        "s6.1"
+      ],
+      "sender_id": "Staff",
+      "addressee_ids": [
+        "Passenger"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a7.1.1",
+      "segment_ids": [
+        "s7.1"
+      ],
+      "sender_id": "Passenger",
+      "addressee_ids": [
+        "Staff"
+      ],
+      "dimension": "task",
+      "function": "propositionalQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a8.1.1",
+      "segment_ids": [
+        "s8.1"
+      ],
+      "sender_id": "Staff",
+      "addressee_ids": [
+        "Passenger"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a8.2.1",
+      "segment_ids": [
+        "s8.2"
+      ],
+      "sender_id": "Staff",
+      "addressee_ids": [
+        "Passenger"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a9.1.1",
+      "segment_ids": [
+        "s9.1"
+      ],
+      "sender_id": "Passenger",
+      "addressee_ids": [
+        "Staff"
+      ],
+      "dimension": "task",
+      "function": "setQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a10.1.1",
+      "segment_ids": [
+        "s10.1"
+      ],
+      "sender_id": "Staff",
+      "addressee_ids": [
+        "Passenger"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a11.1.1",
+      "segment_ids": [
+        "s11.1"
+      ],
+      "sender_id": "Passenger",
+      "addressee_ids": [
+        "Staff"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a12.1.1",
+      "segment_ids": [
+        "s12.1"
+      ],
+      "sender_id": "Staff",
+      "addressee_ids": [
+        "Passenger"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a13.1.1",
+      "segment_ids": [
+        "s13.1"
+      ],
+      "sender_id": "Passenger",
+      "addressee_ids": [
+        "Staff"
+      ],
+      "dimension": "task",
+      "function": "propositionalQuestion",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a14.1.1",
+      "segment_ids": [
+        "s14.1"
+      ],
+      "sender_id": "Staff",
+      "addressee_ids": [
+        "Passenger"
+      ],
+      "dimension": "task",
+      "function": "answer",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a15.1.1",
+      "segment_ids": [
+        "s15.1"
+      ],
+      "sender_id": "Passenger",
+      "addressee_ids": [
+        "Staff"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a16.1.1",
+      "segment_ids": [
+        "s16.1"
+      ],
+      "sender_id": "Staff",
+      "addressee_ids": [
+        "Passenger"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a17.1.1",
+      "segment_ids": [
+        "s17.1"
+      ],
+      "sender_id": "Passenger",
+      "addressee_ids": [
+        "Staff"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a18.1.1",
+      "segment_ids": [
+        "s18.1"
+      ],
+      "sender_id": "Staff",
+      "addressee_ids": [
+        "Passenger"
+      ],
+      "dimension": "task",
+      "function": "inform",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    },
+    {
+      "id": "a19.1.1",
+      "segment_ids": [
+        "s19.1"
+      ],
+      "sender_id": "Passenger",
+      "addressee_ids": [
+        "Staff"
+      ],
+      "dimension": "socialObligationsManagement",
+      "function": "thanking",
+      "provenance": {
+        "source": "model",
+        "annotator": "llm-draft-1",
+        "status": "proposed"
+      }
+    }
+  ],
+  "functional_dependences": [
+    {
+      "dact_id": "a2.1.1",
+      "antecedent_ids": [
+        "a1.1.1"
+      ]
+    },
+    {
+      "dact_id": "a4.1.1",
+      "antecedent_ids": [
+        "a3.1.1"
+      ]
+    },
+    {
+      "dact_id": "a6.1.1",
+      "antecedent_ids": [
+        "a5.1.1"
+      ]
+    },
+    {
+      "dact_id": "a8.1.1",
+      "antecedent_ids": [
+        "a7.1.1"
+      ]
+    },
+    {
+      "dact_id": "a10.1.1",
+      "antecedent_ids": [
+        "a9.1.1"
+      ]
+    },
+    {
+      "dact_id": "a14.1.1",
+      "antecedent_ids": [
+        "a13.1.1"
+      ]
+    }
+  ],
+  "feedback_dependences": [],
+  "rhetorical_links": []
+}
