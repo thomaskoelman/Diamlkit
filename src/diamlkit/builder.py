@@ -405,6 +405,27 @@ class AnnotationBuilder:
         """Validate the current state (includes warnings such as missing dependences)."""
         return validate(self.build(), self.taxonomy, for_export=for_export)
 
+    def set_status(self, act: str, status: str) -> None:
+        """Accept or reject an act (provenance status ``accepted``/``proposed``/``rejected``).
+
+        Acts without provenance are treated as human-made when their status is set.
+        """
+        if status not in ("accepted", "proposed", "rejected"):
+            raise AnnotationError(f"invalid status {status!r}")
+        found = next((a for a in self._acts if a.id == act), None)
+        if found is None:
+            raise AnnotationError(f"unknown act {act!r}")
+        prov = found.provenance or Provenance("human")
+        self._snapshot()
+        self._acts = [DialogueAct(**{**a.__dict__, "provenance": Provenance(
+            prov.source, prov.annotator, prov.confidence, status)}) if a.id == act else a
+            for a in self._acts]
+
+    def annotate(self, annotator, segments=None, *, strict: bool = False):
+        """Run an injected annotator over segments; see :func:`diamlkit.annotate`."""
+        from .annotators import annotate
+        return annotate(self, annotator, segments, strict=strict)
+
     # Query shortcuts (see diamlkit.query / diamlkit.tabular), on the current state.
 
     def find_acts(self, **criteria) -> list[DialogueAct]:

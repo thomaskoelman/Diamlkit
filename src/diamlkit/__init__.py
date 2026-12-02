@@ -18,6 +18,10 @@ from .model import (
     TimeSpan,
 )
 from .taxonomy import CommunicativeFunction, Dimension, Taxonomy, TaxonomyError
+from .annotators import (
+    ActProposal, AnnotateResult, AnnotationContext, Annotator, AnnotatorBase, AsyncAnnotator,
+    AsyncAnnotatorBase, Rejection, aannotate, annotate,
+)
 from .builder import AnnotationBuilder, AnnotationError, format_annotation
 from .tabular import to_component_records, to_csv, to_records
 from .io import FormatError, load_annotation, save_annotation
@@ -32,5 +36,6 @@ __all__ = [
     "DialogueAct", "Dimension", "FeedbackDependence", "FunctionalDependence",
     "FunctionalSegment", "Media", "Modality", "Participant", "Provenance",
     "Qualifiers", "RhetoricalLink", "Taxonomy", "TaxonomyError", "TimeSpan",
-    "to_records", "to_component_records", "to_csv", "AnnotationBuilder", "AnnotationError", "format_annotation", "Issue", "has_errors", "validate", "FormatError", "load_annotation", "save_annotation",
+    "ActProposal", "AnnotateResult", "AnnotationContext", "Annotator", "AnnotatorBase", "AsyncAnnotator", "AsyncAnnotatorBase",
+    "Rejection", "aannotate", "annotate", "to_records", "to_component_records", "to_csv", "AnnotationBuilder", "AnnotationError", "format_annotation", "Issue", "has_errors", "validate", "FormatError", "load_annotation", "save_annotation",
 ]

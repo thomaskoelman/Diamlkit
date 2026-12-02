@@ -39,6 +39,29 @@ dimension, or an answer to something that is not a question. Resume later with
 - Validation of annotations
 - Annotation assistance tooling
 
+## Plugging in the annotation logic
+
+diamlkit does not decide what the acts are. An *annotator* does, and you inject it: a function
+`ctx -> proposals`, any object with `propose(ctx)` (sync or `async`), or a subclass of `AnnotatorBase`.
+
+```python
+from diamlkit import ActProposal, AnnotatorBase, annotate
+
+class QuestionMark(AnnotatorBase):
+    source, name = "rule", "question-mark-v1"          # recorded in each act's provenance
+    def propose(self, ctx):
+        if (ctx.text() or "").endswith("?"):
+            return [ActProposal("propositionalQuestion", confidence=0.9)]
+        waiting = ctx.open_acts_for(ctx.speakers()[0])  # acts this speaker may be answering
+        return [ActProposal("answer", responds_to=waiting[0].act.id)] if waiting else []
+
+result = annotate(b, QuestionMark())    # or: await aannotate(b, my_async_annotator)
+result.added, result.rejected           # invalid proposals are reported, not raised
+b.set_status("da1", "accepted")         # review step: accepted / rejected
+```
+
+Proposals default to status `proposed`; `b.check(for_export=True)` warns about acts nobody has accepted yet.
+
 ## Querying and exporting
 
 ```python

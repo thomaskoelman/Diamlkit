@@ -300,6 +300,17 @@ offer, greeting, ...) and no non-rejected act depends on it; each result lists t
 `to_csv` give flat views for pandas and CSV. Annotations are stand-off and store no transcript text, so `to_records` accepts transcript text from the
 caller (`text=` mapping or callable). Whether segments should carry their own text is an open question (section 7).
 
+## 5d. Pluggable annotation logic (`annotators.py`)
+
+The decision "which dialogue acts does this segment carry?" is injected, not built in. An annotator is an object with `propose(context)` (structural
+`Annotator` / `AsyncAnnotator` protocols; optional `AnnotatorBase` / `AsyncAnnotatorBase` abstract classes) or a plain callable. It receives an
+immutable `AnnotationContext` (annotation snapshot, target segment, taxonomy, open acts, helpers for text, speakers and recent acts) and returns
+`ActProposal`s. `annotate` / `aannotate` call it once per target segment (default: segments without acts), apply each proposal through the builder
+(so all validation applies), attach provenance (`source` and `name` attributes of the annotator, the proposal's confidence and status) and return an
+`AnnotateResult` with the added act ids and the `Rejection`s (reason included) of proposals the builder refused; `strict=True` raises instead.
+Proposals default to status `proposed`; review is `builder.set_status(act, "accepted" | "rejected")`. Annotator exceptions propagate. Segmentation
+(who creates the segments) stays with the caller; a `Segmenter` plug-in could follow the same pattern.
+
 ## 6. I/O
 
 Implemented in `diamlkit.io`: `json_io` and `diaml_xml` each offer `dumps`/`loads`/`dump`/`load`, and `load_annotation`/`save_annotation`
