@@ -1,0 +1,297 @@
+# diamlkit design: data model and taxonomy
+
+Status: draft. Scope: library only (no UI). Target: ISO 24617-2:2012 first; the 2020 revision is a later overlay.
+
+> **Verification note.** The taxonomy contents below were written from memory of ISO 24617-2 and DIT++.
+> They must be checked against the standard text before the taxonomy file is considered authoritative.
+> Items that are known to be uncertain are marked **[verify]**.
+
+## 1. Principles
+
+1. **Id references, not object references.** Objects point to each other by string id
+   (`DialogueAct.segment_ids`, not `DialogueAct.segments`). Serialization to DiAML XML/JSON stays trivial and there are no cycles.
+2. **Frozen dataclasses, standard library only.** Zero runtime dependencies. Semantic validation (taxonomy and relation rules)
+   lives in a separate `validate` module, because types cannot express it anyway.
+3. **Taxonomy is data.** Dimensions and communicative functions are loaded from a packaged data file, not hard-coded as Python
+   enums. Editions (2012, later 2020) and project-specific extensions then need no code changes.
+4. **Primary data and annotation are separate.** Stand-off annotation, as in the standard: annotations anchor into media and never embed it.
+5. **Multimodality is first-class.** A functional segment is made of components, each with a modality, an anchor and a producing
+   participant. Text-only conversations are the special case of a single speech/text component.
+
+## 2. Package layout (planned)
+
+```
+src/diamlkit/
+    model.py        # dataclasses from section 3
+    taxonomy.py     # Taxonomy, Dimension, CommunicativeFunction + loader
+    data/
+        iso24617-2-2012.yaml   # (or .json) taxonomy data
+    validate.py     # semantic validation, returns a list of Issue objects
+    io/
+        diaml_xml.py   # DiAML read/write
+        json.py        # JSON read/write
+tests/
+docs/design.md
+```
+
+## 3. Data model
+
+### 3.1 Primary data
+
+```python
+@dataclass(frozen=True)
+class Participant:
+    id: str
+    name: str | None = None
+    role: str | None = None            # e.g. "speaker", "interviewer"
+
+@dataclass(frozen=True)
+class Media:
+    id: str
+    uri: str
+    kind: Literal["audio", "video", "text"]
+
+class Modality(str, Enum):             # open set: custom values allowed as plain str
+    SPEECH = "speech"
+    GESTURE = "gesture"
+    GAZE = "gaze"
+    FACE = "face"
+    POSTURE = "posture"
+    TEXT = "text"
+    OTHER = "other"
+
+@dataclass(frozen=True)
+class TimeSpan:                        # integer milliseconds (matches ELAN, avoids float equality)
+    media_id: str
+    start_ms: int
+    end_ms: int
+
+@dataclass(frozen=True)
+class CharSpan:                        # text sources
+    media_id: str
+    start: int
+    end: int
+
+@dataclass(frozen=True)
+class Component:                       # one contiguous piece of behaviour
+    anchor: TimeSpan | CharSpan
+    modality: Modality | str
+    participant_id: str                # who produced it
+
+@dataclass(frozen=True)
+class FunctionalSegment:               # ISO "functional segment" (markable)
+    id: str
+    components: tuple[Component, ...]  # discontinuous and multimodal allowed
+
+@dataclass(frozen=True)
+class Conversation:
+    id: str
+    participants: tuple[Participant, ...]
+    media: tuple[Media, ...]
+    language: str | None = None
+```
+
+### 3.2 Annotation
+
+```python
+@dataclass(frozen=True)
+class Qualifiers:
+    certainty: Literal["certain", "uncertain"] | None = None
+    conditionality: Literal["conditional", "unconditional"] | None = None
+    sentiment: str | None = None       # open vocabulary
+
+@dataclass(frozen=True)
+class Provenance:                      # supports later annotation assistance
+    source: Literal["human", "model", "rule", "import"]
+    annotator: str | None = None
+    confidence: float | None = None
+    status: Literal["proposed", "accepted", "rejected"] = "accepted"
+
+@dataclass(frozen=True)
+class DialogueAct:
+    id: str
+    segment_ids: tuple[str, ...]       # usually one; may be several
+    sender_id: str
+    addressee_ids: tuple[str, ...]
+    dimension: str                     # taxonomy id, validated rather than enumerated
+    function: str                      # taxonomy id
+    other_participant_ids: tuple[str, ...] = ()
+    qualifiers: Qualifiers = Qualifiers()
+    provenance: Provenance | None = None
+
+@dataclass(frozen=True)
+class FunctionalDependence:            # e.g. an answer depends on a question
+    dact_id: str
+    antecedent_ids: tuple[str, ...]
+
+@dataclass(frozen=True)
+class FeedbackDependence:              # feedback is about earlier segments
+    dact_id: str
+    segment_ids: tuple[str, ...]
+
+@dataclass(frozen=True)
+class RhetoricalLink:
+    relation: str                      # open vocabulary, see 4.4
+    antecedent_id: str
+    relatum_id: str
+
+@dataclass(frozen=True)
+class Annotation:                      # the "document"
+    conversation: Conversation
+    segments: tuple[FunctionalSegment, ...]
+    dialogue_acts: tuple[DialogueAct, ...]
+    functional_dependences: tuple[FunctionalDependence, ...] = ()
+    feedback_dependences: tuple[FeedbackDependence, ...] = ()
+    rhetorical_links: tuple[RhetoricalLink, ...] = ()
+    taxonomy: str = "iso24617-2:2012"  # taxonomy edition the annotation uses
+```
+
+`Annotation` additionally offers lookup helpers backed by id indexes (`act(id)`, `segment(id)`, `acts_in_segment(id)`,
+`participant(id)`), built lazily and not part of equality.
+
+### 3.3 Design decisions
+
+- **Multifunctionality.** One segment can carry several `DialogueAct`s, each with its own dimension and function.
+  A single act has exactly one dimension and one function.
+- **Multimodality.** Carried by `Component.modality` and the anchors. A nod plus "mm-hm" is one segment with two components.
+- **Participant per component, not per segment.** Allows collaborative completions where several participants produce parts of one
+  segment. Open question: if this proves unnecessary, move `participant_id` to the segment (see section 7).
+- **Time as integer milliseconds.**
+- **Provenance is optional** on acts; it costs nothing now and lets suggested annotations be added later without model changes.
+- **Immutability.** Edits produce new objects (`dataclasses.replace`). Mutating helpers, if needed, go on a builder, not on the model.
+
+## 4. Taxonomy
+
+### 4.1 Types
+
+```python
+@dataclass(frozen=True)
+class Dimension:
+    id: str
+    label: str
+    definition: str = ""
+
+@dataclass(frozen=True)
+class CommunicativeFunction:
+    id: str
+    label: str
+    parent: str | None                 # hierarchy, e.g. "answer" -> "inform"
+    dimension: str | None              # None = general-purpose (usable in any dimension)
+    definition: str = ""
+    examples: tuple[str, ...] = ()
+    responsive_to: str | None = None   # function (family) of the expected antecedent, e.g. "question"
+    needs_feedback_target: bool = False
+
+class Taxonomy:
+    edition: str
+    dimensions: Mapping[str, Dimension]
+    functions: Mapping[str, CommunicativeFunction]
+
+    @classmethod
+    def load(cls, edition: str = "iso24617-2:2012") -> "Taxonomy": ...
+    def is_a(self, function: str, ancestor: str) -> bool: ...
+    def allowed(self, function: str, dimension: str) -> bool: ...
+    def functions_for(self, dimension: str) -> list[CommunicativeFunction]: ...
+    def extend(self, other_data) -> "Taxonomy": ...   # project-specific additions
+```
+
+**Rule behind `allowed`:** a general-purpose function (`dimension is None`) is allowed in every dimension;
+a dimension-specific function is allowed only in its own dimension.
+
+### 4.2 Dimensions
+
+Task, auto-feedback, allo-feedback, turn management, time management, discourse structuring, social obligations management,
+own communication management, partner communication management, contact management **[verify: whether contact management is
+part of ISO 24617-2:2012 or only of DIT++ / how the standard counts its dimensions]**.
+
+### 4.3 Communicative functions (2012) **[verify all]**
+
+General-purpose, hierarchical:
+
+- Information seeking: `question` -> `propositionalQuestion`, `setQuestion`, `choiceQuestion`, `checkQuestion`
+- Information providing: `inform` -> `agreement`, `disagreement`, `correction`, `answer` -> (`confirm`, `disconfirm`)
+- Commissives: `commissive` -> `offer`, `promise`, `addressRequest` -> (`acceptRequest`, `declineRequest`),
+  `addressSuggestion` -> (`acceptSuggestion`, `declineSuggestion`)
+- Directives: `directive` -> `request`, `instruct`, `suggest`, `addressOffer` -> (`acceptOffer`, `declineOffer`)
+
+Dimension-specific:
+
+| Dimension | Functions |
+|---|---|
+| Auto-feedback | `autoPositive`, `autoNegative` |
+| Allo-feedback | `alloPositive`, `alloNegative`, `feedbackElicitation` |
+| Turn management | `turnAccept`, `turnAssign`, `turnGrab`, `turnKeep`, `turnRelease`, `turnTake` |
+| Time management | `stalling`, `pausing` |
+| Discourse structuring | `interactionStructuring`, `opening` |
+| Social obligations management | `initialGreeting`, `returnGreeting`, `initialSelfIntroduction`, `returnSelfIntroduction`, `apology`, `acceptApology`, `thanking`, `acceptThanking`, `initialGoodbye`, `returnGoodbye` |
+| Own communication management | `selfCorrection`, `selfError`, `retraction` |
+| Partner communication management | `completion`, `correctMisspeaking` |
+| Contact management | `contactCheck`, `contactIndication` |
+
+Responsiveness metadata (`responsive_to`) to encode, e.g.: `answer` -> `question`; `confirm`/`disconfirm` -> `checkQuestion` or
+`propositionalQuestion`; `accept*`/`decline*` -> the matching initiating function (`request`, `suggest`, `offer`);
+`returnGreeting` -> `initialGreeting`; `acceptApology` -> `apology`; `acceptThanking` -> `thanking`; `returnGoodbye` -> `initialGoodbye`.
+**[verify]**
+
+### 4.4 Qualifiers and rhetorical relations
+
+- Qualifiers: certainty, conditionality, sentiment (as in `Qualifiers`).
+- Rhetorical relations come from a separate standard (ISO 24617-8, DR-Core). The vocabulary is kept open: `RhetoricalLink.relation`
+  is a free string, and the taxonomy data file ships a small default list.
+
+### 4.5 Data file format
+
+YAML or JSON, one file per edition, shaped like:
+
+```yaml
+edition: "iso24617-2:2012"
+dimensions:
+  - {id: task, label: Task}
+functions:
+  - {id: inform, label: Inform, parent: null, dimension: null}
+  - {id: answer, label: Answer, parent: inform, dimension: null, responsive_to: question}
+  - {id: turnTake, label: Turn take, parent: null, dimension: turnManagement}
+```
+
+To keep the zero-dependency goal, JSON is the safer choice (stdlib `json`); YAML would need PyYAML. Decision: **JSON** unless
+readability of the data file turns out to matter more.
+
+## 5. Validation (`validate.py`)
+
+`validate(annotation, taxonomy=None) -> list[Issue]`, where `Issue` has a severity (`error` / `warning`), a code, a message and
+the offending object id. Nothing raises; callers decide what to do.
+
+Checks, in rough priority order:
+
+1. **Referential integrity.** Every referenced id exists: segments, participants, media, acts. Ids are unique.
+2. **Taxonomy.** Function and dimension exist in the taxonomy; `allowed(function, dimension)` holds.
+3. **Relations.**
+   - Every function with `responsive_to` has a `FunctionalDependence` whose antecedent has a matching function (via `is_a`). Warning if missing, error if the antecedent has the wrong function.
+   - Functions with `needs_feedback_target` have a `FeedbackDependence`.
+4. **Participants.** Sender is not among the addressees; each component's `participant_id` exists.
+5. **Anchors.** `start < end`; spans reference existing media. Overlap between segments is allowed.
+6. **Provenance.** Warn on acts with status `proposed` when validating for export.
+
+## 6. I/O (later milestone)
+
+- DiAML XML read/write (stand-off: acts reference markables by id; markables carry the anchors). Round-trip tests are the main
+  correctness criterion.
+- JSON read/write mirroring the dataclasses.
+- ELAN, TextGrid, WebVTT/SRT converters come after the core is stable.
+
+## 7. Open questions
+
+1. **Participant per component vs per segment.** Currently per component (supports collaborative completions).
+2. **Exact XML attribute layout** for DiAML serialization; needs the standard's concrete syntax before section 6 is implemented.
+3. **Taxonomy data file format.** JSON proposed (section 4.5).
+4. **2020 overlay.** Mechanism for editions that differ in a few functions; likely `Taxonomy.load("iso24617-2:2020")` building on 2012 data.
+5. **Segmentation conventions** for non-verbal components (when does a gesture start/end a functional segment?). Probably a
+   documentation and annotator-guideline matter more than a code matter.
+
+## 8. Milestones
+
+1. `model.py` + `taxonomy.py` + JSON taxonomy data for 2012, with tests.
+2. `validate.py`.
+3. JSON I/O, then DiAML XML I/O with round-trip tests.
+4. ELAN import/export, then a CLI (`validate`, `convert`).
+5. Annotation assistance (pre-segmentation, suggestions, agreement metrics).
