@@ -290,6 +290,15 @@ dimension = the function's own dimension, or `task` for general-purpose function
 taxonomy, antecedent function) and raise `AnnotationError` without changing state; softer problems (missing dependences) show up in `check()`.
 The constructor's setup (initial participants/media) is not undoable.
 
+## 5c. Queries and tabular export (`query.py`, `tabular.py`)
+
+Read-only helpers over any `Annotation` (also a partial one from `builder.build()`): `find_acts` (sender, addressee, dimension, function with
+subtypes, segment, modality, status), `timeline`, `last_act`, `act_time_range`, `antecedents`, `responses`, `feedback_on`, `open_acts`, `count_acts`,
+`count_modalities`. `open_acts` uses the taxonomy's `responsive_to` data: an act is open if its function is a response target (question, request,
+offer, greeting, ...) and no non-rejected act depends on it; each result lists the fitting response functions. `to_records` / `to_component_records` /
+`to_csv` give flat views for pandas and CSV. Annotations are stand-off and store no transcript text, so `to_records` accepts transcript text from the
+caller (`text=` mapping or callable). Whether segments should carry their own text is an open question (section 7).
+
 ## 6. I/O
 
 Implemented in `diamlkit.io`: `json_io` and `diaml_xml` each offer `dumps`/`loads`/`dump`/`load`, and `load_annotation`/`save_annotation`
@@ -314,7 +323,8 @@ ELAN, TextGrid and WebVTT/SRT converters come later.
 2. **Exact DiAML XML layout**: implemented from memory (section 6); check against the standard or reference DiAML files and fix names/attributes. Also decide how to import pure-standard DiAML documents that lack the `dk:` primary-data parts.
 3. **Taxonomy data file format.** JSON proposed (section 4.5).
 4. **2020 overlay.** Mechanism for editions that differ in a few functions; likely `Taxonomy.load("iso24617-2:2020")` building on 2012 data.
-5. **Segmentation conventions** for non-verbal components (when does a gesture start/end a functional segment?). Probably a
+5. **Transcript text.** The model stores no text for segments (stand-off), so text must be supplied separately (e.g. `to_records(text=...)`). Decide whether `FunctionalSegment` should get an optional `text` field; it would help display, export and LLM assistance.
+6. **Segmentation conventions** for non-verbal components (when does a gesture start/end a functional segment?). Probably a
    documentation and annotator-guideline matter more than a code matter.
 
 ## 8. Milestones

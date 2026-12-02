@@ -390,6 +390,21 @@ class AnnotationBuilder:
         """Validate the current state (includes warnings such as missing dependences)."""
         return validate(self.build(), self.taxonomy, for_export=for_export)
 
+    # Query shortcuts (see diamlkit.query / diamlkit.tabular), on the current state.
+
+    def find_acts(self, **criteria) -> list[DialogueAct]:
+        from . import query
+        return query.find_acts(self.build(), taxonomy=self.taxonomy, **criteria)
+
+    def open_acts(self, addressee: str | None = None):
+        """Acts still awaiting a response (what could be annotated next)."""
+        from . import query
+        return query.open_acts(self.build(), self.taxonomy, addressee=addressee)
+
+    def to_records(self, **kwargs) -> list[dict]:
+        from .tabular import to_records
+        return to_records(self.build(), **kwargs)
+
     def save(self, path: str | Path) -> None:
         from .io import save_annotation
         save_annotation(self.build(), path)

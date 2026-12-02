@@ -38,3 +38,19 @@ dimension, or an answer to something that is not a question. Resume later with
 - Reading and writing the DiAML XML concrete syntax
 - Validation of annotations
 - Annotation assistance tooling
+
+## Querying and exporting
+
+```python
+from diamlkit import query, to_records, to_csv
+
+ann = b.build()                       # snapshot of a (partial) conversation
+b.open_acts(addressee="B")            # acts B is expected to respond to, with fitting functions
+query.find_acts(ann, sender="B", function="answer", modality="gesture")
+query.timeline(ann), query.last_act(ann), query.responses(ann, "da1")
+query.count_acts(ann, by="dimension")
+
+rows = to_records(ann, text={"fs1": "Is it open?"})   # one dict per act
+# import pandas as pd; pd.DataFrame(rows)
+to_csv(ann, "acts.csv")               # or components=True for one row per component
+```

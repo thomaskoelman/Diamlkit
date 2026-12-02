@@ -19,8 +19,11 @@ from .model import (
 )
 from .taxonomy import CommunicativeFunction, Dimension, Taxonomy, TaxonomyError
 from .builder import AnnotationBuilder, AnnotationError, format_annotation
+from .tabular import to_component_records, to_csv, to_records
 from .io import FormatError, load_annotation, save_annotation
 from .validate import Issue, has_errors, validate
+
+from . import query  # noqa: E402
 
 __version__ = "0.0.1"
 
@@ -29,5 +32,5 @@ __all__ = [
     "DialogueAct", "Dimension", "FeedbackDependence", "FunctionalDependence",
     "FunctionalSegment", "Media", "Modality", "Participant", "Provenance",
     "Qualifiers", "RhetoricalLink", "Taxonomy", "TaxonomyError", "TimeSpan",
-    "AnnotationBuilder", "AnnotationError", "format_annotation", "Issue", "has_errors", "validate", "FormatError", "load_annotation", "save_annotation",
+    "to_records", "to_component_records", "to_csv", "AnnotationBuilder", "AnnotationError", "format_annotation", "Issue", "has_errors", "validate", "FormatError", "load_annotation", "save_annotation",
 ]
